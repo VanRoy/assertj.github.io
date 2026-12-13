@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Letter Case of the database :: AssertJ</title>
+    <link rel="prev" href="../description/">
+    <link rel="next" href="../output/">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="../../../../_/css/site.css">
+<script>
+;(function (theme) {
+  var root = document.documentElement
+  root.setAttribute('data-theme', theme)
+  if (theme === 'dark') {
+    root.classList.add('dark-theme')
+    root.setAttribute('data-pf-theme', 'dark')
+  } else if (theme === 'yellow') {
+    root.classList.add('yellow-theme')
+  }
+  try {
+    if (localStorage.getItem('sidebar') === 'collapsed') root.classList.add('nav-collapsed')
+  } catch (e) {}
+})((function () {
+  var theme
+  try { theme = localStorage.getItem('theme') } catch (e) {}
+  if (theme === 'light' || theme === 'dark' || theme === 'yellow') return theme
+  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'yellow'
+})())
+</script>
+
+<link rel="icon" type="image/png" href="../../../../_/img/favicon.png">
+
+<link rel="stylesheet" href="../../../../_/css/vendor/highlightjs/railscasts.min.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-theme.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-docs.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-home.css">
+
+<meta name="theme-color" content="#e3c56e">
+<script>
+;(function (meta) {
+  var colors = { yellow: '#e3c56e', light: '#ffffff', dark: '#1b1f23' }
+  meta.content = colors[document.documentElement.getAttribute('data-theme')] || colors.yellow
+})(document.querySelector('meta[name="theme-color"]'))
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item brand" href="/assertj.github.io" aria-label="AssertJ home">
+        <img class="brand-logo" src="../../../../_/img/logo.png" alt="" width="36" height="36">
+        <span class="brand-name">AssertJ</span>
+      </a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field"></div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="/assertj.github.io#modules">Modules</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="../../../../assertj-core/3.27/">AssertJ Core</a>
+            <a class="navbar-item" href="../../">AssertJ DB</a>
+            <a class="navbar-item" href="../../../../assertj-guava/3.27/">AssertJ Guava</a>
+            <a class="navbar-item" href="../../../../assertj-joda-time/">AssertJ Joda Time</a>
+            <a class="navbar-item" href="../../../../assertj-swing/">AssertJ Swing</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="https://github.com/assertj">Community</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+            <a class="navbar-item" href="https://github.com/assertj">GitHub</a>
+            <a class="navbar-item" href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+          </div>
+        </div>
+        <a class="navbar-item navbar-icon" href="https://github.com/assertj" title="AssertJ on GitHub" aria-label="AssertJ on GitHub">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+      <label class="theme-option" title="Yellow theme"><input type="radio" name="theme" value="yellow" autocomplete="off" aria-label="Yellow theme"><svg aria-hidden="true" focusable="false" class="drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.25c-.33 0-.64.16-.84.42C9.2 5.27 4.75 11.1 4.75 15.1 4.75 19.07 8 22.25 12 22.25s7.25-3.18 7.25-7.15c0-4-4.45-9.83-6.41-12.43a1.05 1.05 0 0 0-.84-.42zm-3.1 12.6c.41 0 .75.34.75.75 0 1.52 1.23 2.75 2.75 2.75a.75.75 0 0 1 0 1.5 4.25 4.25 0 0 1-4.25-4.25c0-.41.34-.75.75-.75z"/></svg></label>
+      <label class="theme-option" title="Light theme"><input type="radio" name="theme" value="light" autocomplete="off" aria-label="Light theme"><svg aria-hidden="true" focusable="false" class="sun" viewBox="0 0 512 512"><path fill="currentColor" d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path></svg></label>
+      <label class="theme-option" title="Dark theme"><input type="radio" name="theme" value="dark" autocomplete="off" aria-label="Dark theme"><svg aria-hidden="true" focusable="false" class="moon" viewBox="0 0 384 512"><path fill="currentColor" d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path></svg></label>
+    </div>
+  </nav>
+</header>
+<script>
+;(function () {
+  var theme = document.documentElement.getAttribute('data-theme') || 'yellow'
+  var input = document.querySelector('.theme-switcher input[value="' + theme + '"]')
+  if (input) input.checked = true
+})()
+</script>
+<div class="body">
+<div class="nav-container is-collapsible" data-component="assertj-db" data-version="3.0.2">
+  <aside class="nav">
+    <div class="panels">
+      <button type="button" class="nav-rail-toggle" aria-label="Show navigation" title="Show navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../">AssertJ DB</a>
+      <span class="version">3.0.2</span>
+    </h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../quickstart/">Quick start</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../connection/">Connection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../elements/">Elements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../types/">Type</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../navigation/">Navigation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../datetime/">Date Time</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../description/">Description</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="./">Letter Case</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../output/">Output</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../features/">Features highlight</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../features/navigation/">Navigation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../features/assertions/">Assertions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="https://github.com/assertj/assertj-db/releases">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../api/index.html">Javadoc</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+      <div class="nav-collapse">
+        <button type="button" class="nav-collapse-toggle" aria-label="Collapse navigation" title="Collapse navigation" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M9.75 4 5.75 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../">AssertJ DB</a></li>
+    <li><a href="../">Concepts</a></li>
+    <li><a href="./">Letter Case</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">3.0.2</button>
+  <div class="version-menu">
+    <a class="version" href="../../../3.0-SNAPSHOT/concepts/letter-case/">3.0.3-SNAPSHOT</a>
+    <a class="version is-current" href="./">3.0.2</a>
+  </div>
+</div>
+<div class="edit-this-page"><a href="https://github.com/assertj/assertj-db/edit/antora/3.0.2/src/docs/antora/modules/ROOT/pages/concepts/letter-case.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Letter Case of the database</h1>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>Databases have different letter cases for the name of the elements.
+For example, the name of the table can be upper case either the name is inputted in upper case or not. So this concept (and feature too) is here to manage these shades.</p>
+</div>
+<div class="paragraph">
+<p>It is possible to declare a <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a>
+with a <a href="../connection/#assertdbconnectionlettercase" class="xref page">AssertDbConnection with LetterCase</a>.</p>
+</div>
+<div class="paragraph">
+<p>The concept of <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a> is composed of <a href="../../api/org/assertj/db/type/lettercase/CaseConversion.html" class="xref attachment">CaseConversion</a> and <a href="../../api/org/assertj/db/type/lettercase/CaseComparison.html" class="xref attachment">CaseComparison</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="caseconversion"><a class="anchor" href="#caseconversion"></a>CaseConversion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <a href="../../api/org/assertj/db/type/lettercase/CaseConversion.html" class="xref attachment">CaseConversion</a> is used when getting a name with letter case from database : a table name, a column name or a primary key name.</p>
+</div>
+<div class="paragraph">
+<p>There are three conversions modes : <a href="../../api/org/assertj/db/type/lettercase/CaseConversions.html#UPPER" class="xref attachment">UPPER</a> which converts to upper case (<code>"Name"</code> becomes <code>"NAME"</code>), <a href="../../api/org/assertj/db/type/lettercase/CaseConversions.html#LOWER" class="xref attachment">LOWER</a> which converts to lower case (<code>"Name"</code> becomes <code>"name"</code>) and <a href="../../api/org/assertj/db/type/lettercase/CaseConversions.html#NO" class="xref attachment">NO</a> which keeps the case (<code>"Name"</code> remains <code>"Name"</code>).</p>
+</div>
+<div class="paragraph">
+<p>Each name (table, column and primary key) got from the database is converted using a <a href="../../api/org/assertj/db/type/lettercase/CaseConversion.html" class="xref attachment">CaseConversion</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="casecomparison"><a class="anchor" href="#casecomparison"></a>CaseComparison</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The <a href="../../api/org/assertj/db/type/lettercase/CaseComparison.html" class="xref attachment">CaseComparison</a> is used when comparing something with letter case from database or with a parameter.</p>
+</div>
+<div class="paragraph">
+<p>There are two comparison modes : <a href="../../api/org/assertj/db/type/lettercase/CaseComparisons.html#IGNORE" class="xref attachment">IGNORE</a> which compares <code>String`s by ignoring the case (`"Name"</code> is considered equal to <code>"NAME"</code>) and <a href="../../api/org/assertj/db/type/lettercase/CaseComparisons.html#STRICT" class="xref attachment">STRICT</a> which compares <code>String`s strictly (`"Name"</code> is considered different from <code>"NAME"</code>).</p>
+</div>
+<div class="paragraph">
+<p>During navigation (e.g. from table to column) and assertion (e.g. on column name), the name are compared using a <a href="../../api/org/assertj/db/type/lettercase/CaseComparison.html" class="xref attachment">CaseComparison</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="lettercase"><a class="anchor" href="#lettercase"></a>LetterCase</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a> is created with the <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html#getLetterCase(org.assertj.db.type.lettercase.CaseConversion,org.assertj.db.type.lettercase.CaseComparison)" class="xref attachment">getLetterCase</a>
+static method which has a
+      <a href="../../api/org/assertj/db/type/lettercase/CaseConversion.html" class="xref attachment">CaseConversion</a> and a
+      <a href="../../api/org/assertj/db/type/lettercase/CaseComparison.html" class="xref attachment">CaseComparison</a> as parameters.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">LetterCase letterCase = LetterCase.getLetterCase(CaseConversions.NO, CaseComparisons.IGNORE);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In AssertJ-DB, there are three different uses of a <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a> :
+the table name, the column name and the primary key name.
+That is the reason why the <a href="../../api/org/assertj/db/type/AssertDbConnection.html" class="xref attachment">AssertDbConnection</a>
+have three <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a> parameters.</p>
+</div>
+<div class="paragraph">
+<p>The <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a> on the tables is used :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>to convert the table name : when a name is got from the database like for the <a href="../../api/org/assertj/db/type/Table.html" class="xref attachment">Table</a>
+instantiation or for the table with changes found with <a href="../../api/org/assertj/db/type/Changes.html" class="xref attachment">Changes</a>.</p>
+</li>
+<li>
+<p>to compare the table name : for the instantiation when the table is search in the database for <a href="../../api/org/assertj/db/type/Table.html" class="xref attachment">Table</a>,
+for navigation (e.g. from changes to a change on a table) or for a assertion (like <a href="../../api/org/assertj/db/api/assertions/AssertOnDataType.html#isOnTable(java.lang.String)" class="xref attachment">isOnTable(String name)</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a> on the columns is used :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>to convert the column name : when a column name is got from the database for a table or a request</p>
+</li>
+<li>
+<p>to compare the column name : for the navigation (e.g. from a table to a column) or for a assertion (like <a href="../../api/org/assertj/db/api/assertions/AssertOnColumnName.html#hasColumnName(java.lang.String)" class="xref attachment">hasColumnName(String columnName)</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a> on the primary keys is used :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>to convert the primary key name : when a primary key name is got from the database for a table</p>
+</li>
+<li>
+<p>to compare the primary key name : for a assertion (like <a href="../../api/org/assertj/db/api/assertions/AssertOnPrimaryKey.html#hasPksNames(java.lang.String...)" class="xref attachment">hasPksNames(String&#8230;&#8203; names)</a>).</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The default settings for <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html" class="xref attachment">LetterCase</a> in
+<a href="../../api/org/assertj/db/type/AssertDbConnection.html" class="xref attachment">AssertDbConnection</a> are :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="../../api/org/assertj/db/type/lettercase/CaseConversions.html#NO" class="xref attachment">NO</a> conversion
+and <a href="../../api/org/assertj/db/type/lettercase/CaseComparisons.html#IGNORE" class="xref attachment">IGNORE</a> comparison for table names</p>
+</li>
+<li>
+<p><a href="../../api/org/assertj/db/type/lettercase/CaseConversions.html#UPPER" class="xref attachment">UPPER</a> conversion
+and <a href="../../api/org/assertj/db/type/lettercase/CaseComparisons.html#IGNORE" class="xref attachment">IGNORE</a> comparison for the column and primary key name</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>In this example, the two connections are equivalent :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">AssertDbConnection jdbcConnection = AssertDbConnectionFactory.of("jdbc:h2:mem:test", "sa", "").create();
+Table table = jdbcConnection.table("members").build();
+
+LetterCase tableLetterCase = LetterCase.getLetterCase(CaseConversions.NO, CaseComparisons.IGNORE);
+LetterCase columnLetterCase = LetterCase.getLetterCase(CaseConversions.UPPER, CaseComparisons.IGNORE);
+LetterCase pkLetterCase = LetterCase.getLetterCase(CaseConversions.UPPER, CaseComparisons.IGNORE);
+AssertDbConnection connectionWithLC = AssertDbConnectionFactory.of("jdbc:h2:mem:test", "sa", "")
+                                        .letterCase(tableLetterCase, columnLetterCase, pkLetterCase)
+                                        .create();
+Table tableWithLC = connectionWithLC.table("members").build();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Note that the letter case is extensible because the <a href="../../api/org/assertj/db/type/lettercase/LetterCase.html#getLetterCase(org.assertj.db.type.lettercase.CaseConversion,org.assertj.db.type.lettercase.CaseComparison)" class="xref attachment">getLetterCase</a>
+static method&#8217;s parameters are instances of the <a href="../../api/org/assertj/db/type/lettercase/CaseConversion.html" class="xref attachment">CaseConversion</a>
+and the <a href="../../api/org/assertj/db/type/lettercase/CaseComparison.html" class="xref attachment">CaseComparison</a> interfaces.
+So this is not limited to the implementations in the corresponding enumerations.</p>
+</div>
+</div>
+</div>
+<nav class="pagination" aria-label="Pagination">
+  <a class="pagination-link prev" href="../description/">
+    <span class="pagination-label">Previous</span>
+    <span class="pagination-title">Description</span>
+  </a>
+  <a class="pagination-link next" href="../output/">
+    <span class="pagination-label">Next</span>
+    <span class="pagination-title">Output</span>
+  </a>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/assertj.github.io" class="footer-logo">
+        <img src="../../../../_/img/logo.png" alt="" width="28" height="28">
+        <span>AssertJ</span>
+      </a>
+      <p>Fluent assertions for Java. Open source, released under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Modules</h4>
+      <a href="../../../../assertj-core/3.27/">AssertJ Core</a>
+      <a href="../../">AssertJ DB</a>
+      <a href="../../../../assertj-guava/3.27/">AssertJ Guava</a>
+      <a href="../../../../assertj-joda-time/">AssertJ Joda Time</a>
+      <a href="../../../../assertj-swing/">AssertJ Swing</a>
+    </div>
+    <div class="footer-links">
+      <h4>Community</h4>
+      <a href="https://github.com/assertj">GitHub</a>
+      <a href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+      <a href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 AssertJ contributors</span>
+    <span>Built with <a href="https://antora.org">Antora</a> and an adapted version of its default UI (<a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL-2.0</a>)</span>
+  </div>
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script src="../../../../_/js/assertj-theme.js"></script>
+<script src="../../../../_/js/assertj-nav.js"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<link rel="stylesheet" href="../../../../pagefind/pagefind-component-ui.css">
+<style>
+/* Touch devices have no keyboard for the shortcut. Pagefind hides its other keyboard hints under the same condition. */
+@media (hover: none) { #search-field .pf-trigger-shortcut { display: none !important } }
+</style>
+<script id="pagefind-ui-script" src="../../../../pagefind/pagefind-component-ui.js" data-component="AssertJ DB" data-version="3.0.2"></script>
+<script>
+;(function () {
+  var field = document.getElementById('search-field')
+  if (!field) return
+  // Pagefind defaults to /pagefind/ which is wrong if the site is not hosted at the root of the domain
+  var script = document.getElementById('pagefind-ui-script')
+  var bundlePath = new URL('.', script.src).pathname
+  field.innerHTML =
+    '<pagefind-config bundle-path="' + bundlePath + '"></pagefind-config>' +
+    '<pagefind-modal-trigger placeholder="Search" style="display: block"></pagefind-modal-trigger>' +
+    '<pagefind-modal>' +
+    '<pagefind-modal-header><pagefind-input></pagefind-input></pagefind-modal-header>' +
+    '<pagefind-modal-body>' +
+    // show-empty: otherwise selecting a value hides all other values of that filter, so no second one could be selected
+    '<pagefind-filter-pane show-empty style="display: block; margin-bottom: 8px"></pagefind-filter-pane>' +
+    '<pagefind-summary></pagefind-summary>' +
+    '<pagefind-results></pagefind-results>' +
+    '</pagefind-modal-body>' +
+    '<pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer>' +
+    '</pagefind-modal>'
+
+  var instance = window.PagefindComponents.getInstanceManager().getInstance()
+  var current = { Component: script.dataset.component, Version: script.dataset.version }
+
+  // Pagefind requires a page to match all selected values of a filter, but a page only has a single component
+  // and version, so selecting several would never match. The filter components only understand arrays, though.
+  // shortcut: wraps a private method of the Component UI, recheck when upgrading Pagefind
+  var search = instance.__search__
+  instance.__search__ = function (term, filters) {
+    var anyOf = Object.assign({}, filters)
+    Object.keys(current).forEach(function (name) {
+      if (Array.isArray(anyOf[name]) && anyOf[name].length > 1) anyOf[name] = { any: anyOf[name] }
+    })
+    return search.call(this, term, anyOf)
+  }
+
+  // Search the component version of the current page by default. That is only known to be possible once
+  // the index has loaded: a filter may be missing or lack the value, for example if the page is not indexed.
+  // Such a page, typically the home page, searches the latest version of every component instead.
+  var initialized
+  instance.on('filters', function (filters) {
+    if (initialized) return
+    initialized = true
+    var defaults = {}
+    Object.keys(current).forEach(function (name) {
+      if (current[name] && filters.total[name] && current[name] in filters.total[name]) defaults[name] = [current[name]]
+    })
+    if (!Object.keys(defaults).length && filters.total.Version && 'latest' in filters.total.Version) defaults.Version = ['latest']
+    // also repeats a search that was started while the index was still loading and so did not use the defaults
+    if (Object.keys(defaults).length) instance.triggerFilters(defaults)
+  })
+})()
+</script>
+  </body>
+</html>

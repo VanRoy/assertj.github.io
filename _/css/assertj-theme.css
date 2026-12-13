@@ -1,0 +1,644 @@
+/*
+ * AssertJ brand layer on top of the Antora default UI: design tokens, header, search,
+ * theme toggle, buttons and footer.
+ * The palette is derived from the logo: near-black ink with a warm gold accent.
+ */
+
+:root {
+  --aj-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  --aj-monospace-font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --aj-navbar-height: 83px;
+
+  --aj-text: #191e1e;
+  --aj-heading: #141818;
+  --aj-link: #1565c0;
+  --aj-link-hover: #104d92;
+  --aj-background: #fff;
+  --aj-ink: #16181b;
+  --aj-ink-soft: #24272c;
+  --aj-gold: #e3c56e;
+  --aj-gold-strong: #c9a227;
+  --aj-gold-soft: #fbf4de;
+  --aj-gold-text: #7a5a00;
+  --aj-muted: #5b6470;
+  --aj-surface: #fff;
+  --aj-surface-alt: #f7f7f5;
+  --aj-border: #e5e7eb;
+  --aj-border-strong: #d0d4da;
+  --aj-radius: 12px;
+  --aj-radius-sm: 8px;
+  --aj-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 2px 8px rgba(16, 24, 40, 0.04);
+  --aj-shadow-hover: 0 12px 32px rgba(16, 24, 40, 0.12);
+  --aj-focus-ring: 0 0 0 3px rgba(201, 162, 39, 0.35);
+  --aj-navbar-background: rgba(255, 255, 255, 0.85);
+  --aj-menu-shadow: 0 12px 32px rgba(16, 24, 40, 0.14);
+  --aj-hero-background:
+    radial-gradient(1200px 400px at 85% -10%, rgba(227, 197, 110, 0.28), transparent 60%),
+    linear-gradient(180deg, #fbfaf6 0%, #f4f2ea 100%);
+  --aj-code-background: #16181b;
+  --aj-code-font-color: #e6e3da;
+  --aj-footer-background: var(--aj-surface-alt);
+  --aj-navbar-border: var(--aj-border);
+  --aj-navbar-hover: var(--aj-gold-strong);
+}
+
+html.dark-theme {
+  color-scheme: dark;
+  --aj-text: #bbbcbe;
+  --aj-heading: #cecfd1;
+  --aj-link: #5aa9f5;
+  --aj-link-hover: #8cc4fa;
+  --aj-background: #1b1f23;
+  --aj-ink: #0f1113;
+  --aj-ink-soft: #1d2024;
+  --aj-gold-soft: rgba(227, 197, 110, 0.14);
+  --aj-gold-text: var(--aj-gold);
+  --aj-muted: #9aa1ab;
+  --aj-surface: #22262a;
+  --aj-surface-alt: #16191c;
+  --aj-border: #2f3439;
+  --aj-border-strong: #3d434a;
+  --aj-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --aj-shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --aj-navbar-background: rgba(27, 31, 35, 0.85);
+  --aj-menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --aj-hero-background:
+    radial-gradient(1200px 400px at 85% -10%, rgba(227, 197, 110, 0.12), transparent 60%),
+    linear-gradient(180deg, #1f2327 0%, #1b1f23 100%);
+  --aj-code-background: #111315;
+}
+
+/*
+ * Yellow theme: the AssertJ yellow as main color. Gold header on warm ivory pages, ink text and
+ * bronze accents so that contrast stays comfortable.
+ */
+html.yellow-theme {
+  color-scheme: light;
+  --aj-text: #2b2414;
+  --aj-heading: #1c170b;
+  --aj-link: #8a5700;
+  --aj-link-hover: #5c3a00;
+  --aj-background: #fdf8e9;
+  --aj-gold-strong: #b08a1a;
+  --aj-gold-soft: #f5e4ad;
+  --aj-gold-text: #5c4300;
+  --aj-muted: #6e6248;
+  --aj-surface: #fffcf3;
+  --aj-surface-alt: #f8eed0;
+  --aj-border: #eddfb4;
+  --aj-border-strong: #dcc584;
+  --aj-shadow: 0 1px 2px rgba(92, 67, 0, 0.06), 0 2px 8px rgba(92, 67, 0, 0.05);
+  --aj-shadow-hover: 0 12px 32px rgba(92, 67, 0, 0.14);
+  --aj-focus-ring: 0 0 0 3px rgba(22, 24, 27, 0.22);
+  --aj-navbar-background: rgba(227, 197, 110, 0.94);
+  --aj-navbar-border: rgba(122, 90, 0, 0.22);
+  --aj-navbar-hover: #6b4800;
+  --aj-menu-shadow: 0 12px 32px rgba(92, 67, 0, 0.18);
+  --aj-hero-background:
+    radial-gradient(1200px 400px at 85% -10%, rgba(227, 197, 110, 0.6), transparent 60%),
+    linear-gradient(180deg, #faefc8 0%, #fdf8e9 100%);
+  --aj-footer-background: #f6e9bf;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                               */
+/* ------------------------------------------------------------------ */
+
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  padding-top: var(--aj-navbar-height);
+  color: var(--aj-text);
+  background: var(--aj-background);
+  font-family: var(--aj-font-family);
+  text-rendering: optimizeLegibility;
+}
+
+/* ------------------------------------------------------------------ */
+/* Header                                                             */
+/* ------------------------------------------------------------------ */
+
+.navbar {
+  height: var(--aj-navbar-height);
+  color: var(--aj-text);
+  font-size: 16px;
+  background: var(--aj-navbar-background);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--aj-navbar-border);
+}
+
+.navbar-brand {
+  align-items: center;
+  padding: 0 1rem;
+}
+
+.navbar-brand .navbar-item.brand {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  color: var(--aj-text);
+  font-family: var(--aj-font-family);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.navbar-brand .navbar-item.brand .brand-logo {
+  display: block;
+  padding: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.navbar-brand .brand-name {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar-item,
+.navbar-link {
+  color: var(--aj-text);
+  font-family: var(--aj-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: color 0.2s;
+}
+
+/* bolder system font to stay close to the Metropolis Bold of the original theme */
+.navbar-link {
+  font-size: 15.2px;
+  font-weight: 650;
+}
+
+.navbar-burger span {
+  background-color: var(--aj-text);
+}
+
+.navbar-menu a.navbar-item:hover,
+.navbar-menu .navbar-link:hover {
+  color: var(--aj-navbar-hover);
+  background: transparent;
+}
+
+.navbar-dropdown {
+  background: var(--aj-surface);
+  border: 1px solid var(--aj-border);
+}
+
+.navbar-dropdown a.navbar-item {
+  color: var(--aj-text);
+  border-radius: 6px;
+}
+
+.navbar-dropdown a.navbar-item:hover {
+  color: var(--aj-text);
+  background: var(--aj-gold-soft);
+}
+
+.navbar-icon svg {
+  display: block;
+}
+
+@media screen and (min-width: 1024px) {
+  .navbar-brand {
+    height: 100%;
+  }
+
+  .navbar-item,
+  .navbar-link {
+    padding: 0 1rem;
+  }
+
+  .navbar-link {
+    padding-right: 1.95em;
+  }
+
+  .navbar-link::after {
+    border-width: 0 0 2px 2px;
+    width: 0.5rem;
+    height: 0.5rem;
+    right: 1em;
+  }
+
+  .navbar-end > .navbar-item,
+  .navbar-end .navbar-link {
+    color: var(--aj-text);
+  }
+
+  .navbar-end > a.navbar-item:hover,
+  .navbar-end .navbar-link:hover,
+  .navbar-end .navbar-item.has-dropdown:hover .navbar-link {
+    color: var(--aj-navbar-hover);
+    background: transparent;
+  }
+
+  .navbar-dropdown {
+    width: 230px;
+    min-width: 0;
+    padding: 1rem;
+    border-radius: 6px;
+    box-shadow: var(--aj-menu-shadow);
+  }
+
+  .navbar-dropdown .navbar-item {
+    display: flex;
+    padding: 0.375rem 1rem;
+  }
+
+  .navbar-dropdown .navbar-item:last-child {
+    border-radius: 6px;
+  }
+}
+
+/* Search: Pagefind replaces the content of #search-field with its modal trigger */
+
+.navbar-brand .navbar-item.search {
+  flex: auto;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0 1rem;
+}
+
+.navbar #search-field {
+  display: flex;
+  align-items: center;
+  width: 17rem;
+  max-width: 100%;
+}
+
+#search-field pagefind-modal-trigger {
+  width: 100%;
+  --pf-input-height: 2.25rem;
+  --pf-border-radius: 999px;
+  --pf-background: var(--aj-surface-alt);
+  --pf-border: var(--aj-border);
+  --pf-border-focus: var(--aj-gold-strong);
+  --pf-text-muted: var(--aj-muted);
+  --pf-text-secondary: var(--aj-muted);
+  --pf-hover: var(--aj-surface);
+  --pf-outline-focus: var(--aj-gold-strong);
+  --pf-font: var(--aj-font-family);
+}
+
+#search-field#search-field#search-field#search-field .pf-trigger-btn {
+  padding: 0 0.6rem 0 0.75rem;
+  font-family: var(--aj-font-family);
+  font-size: 0.85rem;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+}
+
+#search-field#search-field#search-field#search-field .pf-trigger-btn:focus-visible {
+  outline: none;
+  background: var(--aj-surface);
+  box-shadow: var(--aj-focus-ring);
+}
+
+#search-field#search-field#search-field#search-field .pf-trigger-key {
+  border-color: var(--aj-border-strong);
+  border-radius: 6px;
+  background: var(--aj-surface);
+  font-family: var(--aj-monospace-font-family);
+}
+
+/* Search modal: Pagefind declares its variables on :root, hence the html:root selector */
+
+html:root {
+  --pf-outline-focus: var(--aj-gold-strong);
+  --pf-mark: var(--aj-text);
+  --pf-font: var(--aj-font-family);
+}
+
+html.dark-theme {
+  --pf-outline-focus: var(--aj-gold-strong);
+  --pf-mark: var(--aj-heading);
+  --pf-background: var(--aj-surface);
+  --pf-border: var(--aj-border);
+  --pf-border-focus: var(--aj-border-strong);
+  --pf-hover: var(--aj-surface-alt);
+  --pf-text: var(--aj-text);
+  --pf-text-secondary: var(--aj-muted);
+  --pf-text-muted: var(--aj-muted);
+}
+
+html.yellow-theme {
+  --pf-modal-backdrop: rgba(43, 36, 20, 0.35);
+  --pf-skeleton: var(--aj-surface-alt);
+  --pf-skeleton-shine: var(--aj-surface);
+  --pf-mark: var(--aj-heading);
+  --pf-background: var(--aj-surface);
+  --pf-border: var(--aj-border);
+  --pf-border-focus: var(--aj-border-strong);
+  --pf-hover: var(--aj-surface-alt);
+  --pf-text: var(--aj-text);
+  --pf-text-secondary: var(--aj-muted);
+  --pf-text-muted: var(--aj-muted);
+}
+
+html.yellow-theme #search-field pagefind-modal-trigger {
+  --pf-background: rgba(255, 252, 243, 0.7);
+  --pf-border: rgba(122, 90, 0, 0.25);
+  --pf-border-focus: var(--aj-ink);
+  --pf-hover: var(--aj-surface);
+  --pf-text-muted: #5e5131;
+  --pf-text-secondary: #5e5131;
+}
+
+/* Theme switch: yellow, light, dark */
+
+.theme-switcher {
+  --aj-switch-size: 22px;
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-self: center;
+  padding: 2px;
+  margin: 0 1.25rem 0 0.5rem;
+  background: var(--aj-surface-alt);
+  border: 1px solid var(--aj-border-strong);
+  border-radius: 999px;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+/* sliding thumb behind the selected option */
+.theme-switcher::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: var(--aj-switch-size);
+  height: var(--aj-switch-size);
+  background: var(--aj-gold);
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, background-color 0.25s;
+}
+
+html[data-theme="light"] .theme-switcher::before {
+  transform: translateX(var(--aj-switch-size));
+}
+
+html[data-theme="dark"] .theme-switcher::before {
+  transform: translateX(calc(2 * var(--aj-switch-size)));
+  background: #f2f2f2;
+}
+
+html[data-theme="yellow"] .theme-switcher::before {
+  background: var(--aj-ink);
+}
+
+.theme-switcher:focus-within {
+  box-shadow: var(--aj-focus-ring);
+}
+
+.theme-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--aj-switch-size);
+  height: var(--aj-switch-size);
+  color: var(--aj-muted);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.theme-option:hover {
+  color: var(--aj-heading);
+}
+
+.theme-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.theme-option svg {
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.theme-option:has(input:checked) {
+  color: var(--aj-ink);
+}
+
+html[data-theme="yellow"] .theme-option:has(input:checked) {
+  color: var(--aj-gold);
+}
+
+@media screen and (max-width: 1023.5px) {
+  .navbar-brand {
+    height: 100%;
+    padding-right: 6.5rem;
+  }
+
+  .navbar-brand .navbar-item.search {
+    flex-grow: 1;
+    padding-right: 0;
+  }
+
+  .navbar #search-field {
+    width: 100%;
+  }
+
+  .navbar-menu {
+    background: var(--aj-surface);
+    max-height: calc(100vh - var(--aj-navbar-height));
+    box-shadow: var(--aj-menu-shadow);
+  }
+
+  .navbar-menu .navbar-link::after {
+    content: none;
+  }
+
+  .navbar-dropdown .navbar-item {
+    padding-left: 1rem;
+  }
+
+  .theme-switcher {
+    position: absolute;
+    top: calc((var(--aj-navbar-height) - 28px) / 2);
+    right: 1rem;
+    margin: 0;
+  }
+
+  .navbar-burger {
+    flex: none;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .navbar-brand .brand-name {
+    display: none;
+  }
+
+  #search-field#search-field#search-field#search-field .pf-trigger-shortcut {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                            */
+/* ------------------------------------------------------------------ */
+
+.body .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding: 0 1.25rem;
+  font-family: var(--aj-font-family);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--aj-text);
+  text-decoration: none;
+  background: var(--aj-surface);
+  border: 1px solid var(--aj-border-strong);
+  border-radius: 999px;
+  transition: background-color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.body .button:hover {
+  color: var(--aj-text);
+  text-decoration: none;
+  border-color: var(--aj-text);
+  transform: translateY(-1px);
+}
+
+.body .button:focus-visible {
+  outline: none;
+  box-shadow: var(--aj-focus-ring);
+}
+
+.body .button.is-primary {
+  color: var(--aj-ink);
+  background: var(--aj-gold);
+  border-color: var(--aj-gold);
+}
+
+.body .button.is-primary:hover {
+  color: var(--aj-ink);
+  background: #ebd28a;
+  border-color: #ebd28a;
+  box-shadow: 0 8px 20px rgba(201, 162, 39, 0.3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Footer                                                             */
+/* ------------------------------------------------------------------ */
+
+footer.footer {
+  position: relative;
+  padding: 0 1.5rem;
+  color: var(--aj-muted);
+  font-family: var(--aj-font-family);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  background: var(--aj-footer-background);
+  border-top: 1px solid var(--aj-border);
+}
+
+.footer p {
+  margin: 0;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem;
+  max-width: 69rem;
+  margin: 0 auto;
+  padding: 3rem 0 2rem;
+}
+
+.footer .footer-brand p {
+  max-width: 22rem;
+  margin-top: 0.75rem;
+}
+
+.footer .footer-brand p a {
+  color: inherit;
+}
+
+.footer .footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--aj-text);
+  text-decoration: none;
+}
+
+.footer .footer-logo img {
+  border-radius: 6px;
+}
+
+.footer .footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer .footer-links h4 {
+  margin: 0 0 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aj-muted);
+}
+
+.footer .footer-links a {
+  color: var(--aj-text);
+  text-decoration: none;
+}
+
+.footer .footer-links a:hover,
+.footer .footer-bottom a:hover {
+  color: var(--aj-gold-strong);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  max-width: 69rem;
+  margin: 0 auto;
+  padding: 1.25rem 0 2rem;
+  border-top: 1px solid var(--aj-border);
+}
+
+.footer .footer-bottom a {
+  color: var(--aj-muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media screen and (max-width: 768px) {
+  .footer-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}

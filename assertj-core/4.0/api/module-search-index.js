@@ -1,0 +1,1 @@
+moduleSearchIndex = [{"l":"org.assertj.core"}];updateSearchResults();

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap>
+<loc>https://docs.assertj.dev/sitemap-assertj-core.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://docs.assertj.dev/sitemap-assertj-db.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://docs.assertj.dev/sitemap-assertj-guava.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://docs.assertj.dev/sitemap-assertj-joda-time.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://docs.assertj.dev/sitemap-assertj-swing.xml</loc>
+</sitemap>
+<sitemap>
+<loc>https://docs.assertj.dev/sitemap-ROOT.xml</loc>
+</sitemap>
+</sitemapindex>

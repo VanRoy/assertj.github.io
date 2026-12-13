@@ -1,0 +1,4 @@
+module:org.assertj.guava
+org.assertj.guava.api
+org.assertj.guava.error
+org.assertj.guava.util

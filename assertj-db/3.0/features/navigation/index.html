@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Navigation :: AssertJ</title>
+    <link rel="prev" href="../">
+    <link rel="next" href="../assertions/">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="../../../../_/css/site.css">
+<script>
+;(function (theme) {
+  var root = document.documentElement
+  root.setAttribute('data-theme', theme)
+  if (theme === 'dark') {
+    root.classList.add('dark-theme')
+    root.setAttribute('data-pf-theme', 'dark')
+  } else if (theme === 'yellow') {
+    root.classList.add('yellow-theme')
+  }
+  try {
+    if (localStorage.getItem('sidebar') === 'collapsed') root.classList.add('nav-collapsed')
+  } catch (e) {}
+})((function () {
+  var theme
+  try { theme = localStorage.getItem('theme') } catch (e) {}
+  if (theme === 'light' || theme === 'dark' || theme === 'yellow') return theme
+  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'yellow'
+})())
+</script>
+
+<link rel="icon" type="image/png" href="../../../../_/img/favicon.png">
+
+<link rel="stylesheet" href="../../../../_/css/vendor/highlightjs/railscasts.min.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-theme.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-docs.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-home.css">
+
+<meta name="theme-color" content="#e3c56e">
+<script>
+;(function (meta) {
+  var colors = { yellow: '#e3c56e', light: '#ffffff', dark: '#1b1f23' }
+  meta.content = colors[document.documentElement.getAttribute('data-theme')] || colors.yellow
+})(document.querySelector('meta[name="theme-color"]'))
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item brand" href="/assertj.github.io" aria-label="AssertJ home">
+        <img class="brand-logo" src="../../../../_/img/logo.png" alt="" width="36" height="36">
+        <span class="brand-name">AssertJ</span>
+      </a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field"></div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="/assertj.github.io#modules">Modules</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="../../../../assertj-core/3.27/">AssertJ Core</a>
+            <a class="navbar-item" href="../../">AssertJ DB</a>
+            <a class="navbar-item" href="../../../../assertj-guava/3.27/">AssertJ Guava</a>
+            <a class="navbar-item" href="../../../../assertj-joda-time/">AssertJ Joda Time</a>
+            <a class="navbar-item" href="../../../../assertj-swing/">AssertJ Swing</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="https://github.com/assertj">Community</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+            <a class="navbar-item" href="https://github.com/assertj">GitHub</a>
+            <a class="navbar-item" href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+          </div>
+        </div>
+        <a class="navbar-item navbar-icon" href="https://github.com/assertj" title="AssertJ on GitHub" aria-label="AssertJ on GitHub">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+      <label class="theme-option" title="Yellow theme"><input type="radio" name="theme" value="yellow" autocomplete="off" aria-label="Yellow theme"><svg aria-hidden="true" focusable="false" class="drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.25c-.33 0-.64.16-.84.42C9.2 5.27 4.75 11.1 4.75 15.1 4.75 19.07 8 22.25 12 22.25s7.25-3.18 7.25-7.15c0-4-4.45-9.83-6.41-12.43a1.05 1.05 0 0 0-.84-.42zm-3.1 12.6c.41 0 .75.34.75.75 0 1.52 1.23 2.75 2.75 2.75a.75.75 0 0 1 0 1.5 4.25 4.25 0 0 1-4.25-4.25c0-.41.34-.75.75-.75z"/></svg></label>
+      <label class="theme-option" title="Light theme"><input type="radio" name="theme" value="light" autocomplete="off" aria-label="Light theme"><svg aria-hidden="true" focusable="false" class="sun" viewBox="0 0 512 512"><path fill="currentColor" d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path></svg></label>
+      <label class="theme-option" title="Dark theme"><input type="radio" name="theme" value="dark" autocomplete="off" aria-label="Dark theme"><svg aria-hidden="true" focusable="false" class="moon" viewBox="0 0 384 512"><path fill="currentColor" d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path></svg></label>
+    </div>
+  </nav>
+</header>
+<script>
+;(function () {
+  var theme = document.documentElement.getAttribute('data-theme') || 'yellow'
+  var input = document.querySelector('.theme-switcher input[value="' + theme + '"]')
+  if (input) input.checked = true
+})()
+</script>
+<div class="body">
+<div class="nav-container is-collapsible" data-component="assertj-db" data-version="3.0.2">
+  <aside class="nav">
+    <div class="panels">
+      <button type="button" class="nav-rail-toggle" aria-label="Show navigation" title="Show navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../">AssertJ DB</a>
+      <span class="version">3.0.2</span>
+    </h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../quickstart/">Quick start</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../concepts/">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/connection/">Connection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/elements/">Elements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/types/">Type</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/navigation/">Navigation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/datetime/">Date Time</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/description/">Description</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/letter-case/">Letter Case</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/output/">Output</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../">Features highlight</a>
+<ul class="nav-list">
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="./">Navigation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions/">Assertions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="https://github.com/assertj/assertj-db/releases">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../api/index.html">Javadoc</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+      <div class="nav-collapse">
+        <button type="button" class="nav-collapse-toggle" aria-label="Collapse navigation" title="Collapse navigation" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M9.75 4 5.75 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../">AssertJ DB</a></li>
+    <li><a href="../">Features highlight</a></li>
+    <li><a href="./">Navigation</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">3.0.2</button>
+  <div class="version-menu">
+    <a class="version" href="../../../3.0-SNAPSHOT/features/navigation/">3.0.3-SNAPSHOT</a>
+    <a class="version is-current" href="./">3.0.2</a>
+  </div>
+</div>
+<div class="edit-this-page"><a href="https://github.com/assertj/assertj-db/edit/antora/3.0.2/src/docs/antora/modules/ROOT/pages/features/navigation.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Navigation</h1>
+<div class="sect1">
+<h2 id="tableorrequestasroot"><a class="anchor" href="#tableorrequestasroot"></a>With a Table or a Request as root</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>As shown in the <a href="../../concepts/navigation/#tableorrequestasroot" class="xref page">concepts</a> (to easily understand this chapter it is important to know the concepts of assertj-db),
+the <code>assertThat(&#8230;&#8203;)</code> static method is used
+to begin an assertion
+on a <a href="../../api/org/assertj/db/type/Table.html" class="xref attachment">Table</a>
+or on a <a href="../../api/org/assertj/db/type/Request.html" class="xref attachment">Request</a>.</p>
+</div>
+<div class="paragraph">
+<p>The navigation from a table or from a request are similar, so in most of the examples below a table will be used :</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">assertThat(tableOrRequest)...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If there is a difference if will be specified.</p>
+</div>
+<div class="paragraph">
+<p>All the navigation methods work from an origin point.
+That means that if the method is executed from another point,
+it is like the execution is from the point of view of the origin.</p>
+</div>
+<div class="paragraph">
+<p>There are some recurring points in the different navigation methods :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a method without parameter which allows to navigate on the next element after the element reached on the last call
+(if it is the first call, navigate to the first element)</p>
+</li>
+<li>
+<p>a method with an <code>int</code> parameter (an index) which allows to navigate on the element which is
+at the corresponding index</p>
+</li>
+<li>
+<p>a method with an <code>String</code> parameter (a column name) which allows to navigate on the element corresponding
+at the column name</p>
+</li>
+</ul>
+</div>
+<div class="sect2">
+<h3 id="tableorrequesttorow"><a class="anchor" href="#tableorrequesttorow"></a>To a Row</h3>
+<div class="paragraph">
+<p>These methods are described in the <a href="../../api/org/assertj/db/navigation/ToRow.html" class="xref attachment">ToRow</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>The <code>row()</code> method allows to navigate to the next row after the row reached on the last call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first row
+assertThat(tableOrRequest).row()...
+// It is possible to chain the calls to navigate to the next row
+// after the first row (so the second row)
+assertThat(tableOrRequest).row().row()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>row(int index)</code> method with <code>index</code> as parameter
+allows to navigate to the row corresponding to row at the index.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the row at index 2
+assertThat(tableOrRequest).row(2)...
+// It is possible to chain the calls to navigate to another row.
+// Here row at index 6
+assertThat(tableOrRequest).row(2).row(6)...
+// It is possible to combine the calls to navigate to the next row
+// after the row at index 2. Here row at index 3
+assertThat(tableOrRequest).row(2).row()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to a row.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>                            +-----------+&lt;--------+----------------------+
+                 +---------&gt;|On a Column|         |On a Value Of a Column|
+                 |          +-----+-----+--------&gt;+---------------------++
+                 |                |     :                               |
++----------------+------+&lt;--------+     |                               |
+|On a Table Or a Request|        navigate to a row                      |
++----+-----------+------+&lt;--------+     |                               |
+     :           |                |     v                               |
+     |           |          +-----+-----+&lt;--------+-------------------+ |
+     |           +---------&gt;|  On a Row |         |On a Value Of a Row| |
+     |                      +--+----+---+--------&gt;+----------+--------+ |
+     |                      ^  ^    :   ^                    :          |
+     |  navigate to a row   |  |    |   |                    |          |
+     +----------------------+  +----+   +--------------------+----------+
+                         navigate to a row         navigate to a row</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The origin point of the <code>row(&#8230;&#8203;)</code> methods is the Table or the Request.
+So if the method is executed from a row, from a column or from a value
+it is like if the method was executed from the Table or the Request.</p>
+</div>
+<div class="paragraph">
+<p>When the position is on a row, it is possible to return to the origin.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Return to the table from a row of a table
+assertThat(table).row().returnToTable()...
+// Return to the request from a row of a request
+assertThat(request).row().returnToRequest()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That also means that the two navigations below are equivalent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the first row
+// Return to the table from this row
+// Navigate to the next row
+assertThat(table).row().returnToTable().row()...
+// The same thing is done but the return to the table is implicit
+assertThat(table).row().row()...</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tableorrequesttocolumn"><a class="anchor" href="#tableorrequesttocolumn"></a>To a Column</h3>
+<div class="paragraph">
+<p>These methods are described in the <a href="../../api/org/assertj/db/navigation/ToColumn.html" class="xref attachment">ToColumn</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>The <code>column()</code> method allows to navigate to the next column after the column reached on the last call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first column
+assertThat(tableOrRequest).column()...
+// It is possible to chain the calls to navigate to the next column
+// after the first column (so the second column)
+assertThat(tableOrRequest).column().column()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>column(int index)</code> method with <code>index</code> as parameter
+allows to navigate to the column corresponding to column at the index.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the column at index 2
+assertThat(tableOrRequest).column(2)...
+// It is possible to chain the calls to navigate to another column.
+// Here column at index 6
+assertThat(tableOrRequest).column(2).column(6)...
+// It is possible to combine the calls to navigate to the next column
+// after the column at index 2. Here column at index 3
+assertThat(tableOrRequest).column(2).column()...
+// It is possible to combine the calls with other navigation methods
+// Here first column
+assertThat(tableOrRequest).row(2).column()...
+// Here column at index 3
+assertThat(tableOrRequest).row(2).column(3)...
+// Here column at index 4 because the origin remember last navigation to a column
+assertThat(tableOrRequest).column(3).row(2).column()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>column(String columnName)</code> method with <code>columnName</code> as parameter
+allows to navigate to the column corresponding to the column with the column name.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the column with the name "SURNAME"
+assertThat(tableOrRequest).column("surname")...
+// Like for the other methods, it is possible to chain the calls
+assertThat(tableOrRequest).column("surname").column().column(6).column("id")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to a column.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>      navigate to a column  navigate to a column    navigate to a column
+     +----------------------+  +----+   +---------------------+-----------+
+     |                      |  |    |   |                     |           |
+     |                      v  v    :   v                     |           |
+     |                      +--+----+---+&lt;--------+-----------+----------+|
+     |           +---------&gt;|On a Column|         |On a Value Of a Column||
+     |           |          +-----+-----+--------&gt;+---------------------++|
+     :           |                |     ^                                 |
++----+-----------+------+&lt;--------+     |                                 |
+|On a Table Or a Request|        navigate to a column                     |
++----------------+------+&lt;--------+     |                                 |
+                 |                |     :                                 |
+                 |          +-----+-----+&lt;--------+-------------------+   |
+                 +---------&gt;|  On a Row |         |On a Value Of a Row+-=-+
+                            +-----------+--------&gt;+-------------------+</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The origin point of the <code>column(&#8230;&#8203;)</code> methods is the Table or the Request.
+So if the method is executed from a row, from a column or from a value
+it is like if the method was executed from the Table or The Request.</p>
+</div>
+<div class="paragraph">
+<p>When the position is on a column, it is possible to return to the origin.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Return to the table from a column of a table
+assertThat(table).column().returnToTable()...
+// Return to the request from a column of a request
+assertThat(request).column().returnToRequest()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That also means that the two navigations below are equivalent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the first column
+// Return to the table from this column
+// Navigate to the next column
+assertThat(table).column().returnToTable().column()...
+// The same thing is done but the return to the table is implicit
+assertThat(table).column().column()...</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="tableorrequesttovalue"><a class="anchor" href="#tableorrequesttovalue"></a>To a Value</h3>
+<div class="paragraph">
+<p>These methods are described in the <a href="../../api/org/assertj/db/navigation/ToValue.html" class="xref attachment">ToValue</a>
+and the <a href="../../api/org/assertj/db/navigation/ToValueFromRow.html" class="xref attachment">ToValueFromRow</a> interfaces.</p>
+</div>
+<div class="paragraph">
+<p>The <code>value()</code> method allows to navigate to the next value after the value reached on the last call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first value
+assertThat(tableOrRequest).row().value()...
+// It is possible to chain the calls to navigate to the next value
+// after the first value (so the second value)
+assertThat(tableOrRequest).column().value().value()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>value(int index)</code> method with <code>index</code> as parameter
+allows to navigate to the value corresponding to value at the index.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the value at index 2
+assertThat(tableOrRequest).column().value(2)...
+// It is possible to chain the calls to navigate to another value.
+// Here value at index 6
+assertThat(tableOrRequest).row(4).value(2).value(6)...
+// It is possible to combine the calls to navigate to the next value
+// after the value at index 2. Here value at index 3
+assertThat(tableOrRequest).column(4).value(2).value()...
+// Here value at index 4 because the origin remember last navigation to a column
+assertThat(tableOrRequest).column().value(3).row(2).column(0).value()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>value(String columnName)</code> method with <code>columnName</code> as parameter (only available from a row)
+allows to navigate to the value of the column corresponding to the column with the column name.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the value of the column with the name "SURNAME"
+assertThat(tableOrRequest).row().value("surname")...
+// Like for the other methods, it is possible to chain the calls
+assertThat(tableOrRequest).row().value("surname").value().value(6).value("id")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to a value.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>                           +--------------------+
+                           |navigate to a value |
+                           :                    v
+                     +-----+-----+&lt;--+----------+-----------+=--+
+                 +--&gt;|On a Column|   |On a Value Of a Column|   |navigate to a value
+                 |   +-----+-----+--&gt;+----------------------+&lt;--+
+                 |         |
++----------------+------+&lt;-+
+|On a Table Or a Request|
++----------------+------+&lt;-+
+                 |         |
+                 |   +-----+-----+&lt;--+-------------------+=--+
+                 +--&gt;|  On a Row |   |On a Value Of a Row|   |navigate to a value
+                     +-----+-----+--&gt;+----------+--------+&lt;--+
+                           :                    ^
+                           |navigate to a value |
+                           +--------------------+</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The origin point of the <code>value(&#8230;&#8203;)</code> methods is the Row or the Column.
+So if the method is executed from a value
+it is like if the method was executed from the Row or The Column.</p>
+</div>
+<div class="paragraph">
+<p>When the position is on a value, it is possible to return to the origin.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Return to the column from a value
+assertThat(table).column().value().returnToColumn()...
+// Return to the row from a value
+assertThat(request).row().value().returnToRow()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That also means that the two navigations below are equivalent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the first column
+// Navigate to the first value
+// Return to the column from this value
+// Navigate to the next value
+assertThat(table).column().value().returnToColumn().value()...
+// The same thing is done but the return to the column is implicit
+assertThat(table).column().value().value()...</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="changesasroot"><a class="anchor" href="#changesasroot"></a>With Changes as root</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="changestochanges"><a class="anchor" href="#changestochanges"></a>To Changes</h3>
+<div class="paragraph">
+<p>These methods are described in the <a href="../../api/org/assertj/db/navigation/ToChanges.html" class="xref attachment">ToChanges</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>The <code>ofCreation()</code> method allows to navigate to the changes of creation.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the changes of creation
+assertThat(changes).ofCreation()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>ofCreationOnTable()</code> method with <code>tableName</code> as parameter
+allows to navigate to the changes of creation of a table.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the changes of creation on the "members" table
+assertThat(changes).ofCreationOnTable("members")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>ofCreation()</code> method allows to navigate to the changes of modification.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the changes of modification
+assertThat(changes).ofModification()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>ofModificationOnTable()</code> method with <code>tableName</code> as parameter
+allows to navigate to the changes of modification of a table.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the changes of modification on the "members" table
+assertThat(changes).ofModificationOnTable("members")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>ofCreation()</code> method allows to navigate to the changes of deletion.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the changes of deletion
+assertThat(changes).ofDeletion()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>ofDeletionOnTable()</code> method with <code>tableName</code> as parameter
+allows to navigate to the changes of deletion of a table.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the changes of deletion on the "members" table
+assertThat(changes).ofDeletionOnTable("members")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>onTable(String tableName)</code> method with <code>tableName</code> as parameter
+allows to navigate to the changes of a table.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to all the changes on the "members" table
+assertThat(changes).onTable("members")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>ofAll()</code> method allows to navigate to all the changes.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to all the changes
+assertThat(changes).ofAll()...
+// The navigation can be chained
+assertThat(changes).ofCreation().ofAll()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to changes.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>                       +--------------------------------+----------------------+
+                       |         navigate to changes    |                      :
+                       |                          +-----+-----+&lt;---+-----------+----------+
+                       |navigate to changes   +--&gt;|On a Column|    |On a Value Of a Column|
+                       +------------------+   |   +-----+-----+---&gt;+----------------------+
+                       |                  |   |         |
+ navigate to changes   v                  :   |         |
+   +------------=+-----+-----+&lt;-----+-----+---+-+&lt;------+
+   |             |On Changes |      |On a Change|
+   +------------&gt;+-----+-----+-----&gt;+---------+-+&lt;------+
+                       ^                      |         |
+                       |                      |   +-----+--+&lt;---+-------------------+
+                       |                      +--&gt;|On a Row|    |On a Value Of a Row|
+                       |                          +-----+--+---&gt;+-----------+-------+
+                       |         navigate to changes    :                   |
+                       +--------------------------------+-------------------+</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The origin point of these methods is the Changes.
+So if the method is executed from a change, a column, a row or a value
+it is like if the method was executed from the Changes.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="changestochange"><a class="anchor" href="#changestochange"></a>To a Change</h3>
+<div class="paragraph">
+<p>These methods are described in the <a href="../../api/org/assertj/db/navigation/ToChange.html" class="xref attachment">ToChange</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>The <code>change()</code> method allows to navigate to the next change after the change reached on the last call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first change
+assertThat(changes).change()...
+// It is possible to chain the calls to navigate to the next change
+// after the first change (so the second change)
+assertThat(changes).change().change()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>change(int index)</code> method with <code>index</code> as parameter
+allows to navigate to the change corresponding to change at the index.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the change at index 2
+assertThat(changes).change().change(2)...
+// It is possible to chain the calls to navigate to another change.
+// Here change at index 7
+assertThat(changes).change(6).change()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>changeOnTable(String tableName)</code> method with <code>tableName</code> as parameter
+allows to navigate to the next change corresponding to the table name after the change corresponding to the table name reached on the last call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first change on "members" table
+assertThat(changes).changeOnTable("members")...
+// It is possible to chain the calls to navigate to the next change on the "members" table
+// after the first change on the "members" table (so the second change)
+assertThat(changes).changeOnTable("members").changeOnTable("members")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>changeOnTable(String tableName, int index)</code> method with <code>tableName</code> and <code>index</code> as parameters
+allows to navigate to the change corresponding to change on the table name at the index.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the change at index 2 of "members" table
+assertThat(changes).changeOnTable("members").changeOnTable("members", 2)...
+// It is possible to chain the calls to navigate to another change.
+// Here change at index 7 of "members" table
+assertThat(changes).changeOnTable("members", 6).changeOnTable("members")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>There are 12 other methods which are derived from the 4 methods above :</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>changeOfCreation()</code>, <code>changeOfModification()</code> and <code>changeOfDeletion()</code>
+methods which allows to navigate to the next change of creation, modification and deletion like <code>change()</code> method</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first change of creation
+assertThat(changes).changeOfCreation()...
+// Navigate to the first change of creation
+// and after the second change of creation
+assertThat(changes).changeOfCreation().changeOfCreation()...</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>changeOfCreation(int index)</code>, <code>changeOfModification(int index)</code> and <code>changeOfDeletion(int index)</code>
+methods with <code>index</code> as parameter which allows to navigate to the change of creation, modification and deletion corresponding to change of creation, modification and deletion at the index like <code>change(int index)</code> method</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the change of modification at index 2
+assertThat(changes).changeOfModification()
+                   .changeOfModification(2)...
+// It is possible to chain the calls
+// to navigate to another change of modification.
+// Here change of modification at index 5
+assertThat(changes).changeOfModification(4)
+                   .changeOfModification()...</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>changeOfCreationOnTable(String tableName)</code>, <code>changeOfModificationOnTable(String tableName)</code> and <code>changeOfDeletionOnTable(String tableName)</code>
+methods with <code>tableName</code> as parameter which allows to navigate to the next change of creation, modification and deletion corresponding to the table name like <code>changeOnTable(String tableName)</code> method</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate
+// to the first change of creation on "members" table
+assertThat(changes).changeOfCreationOnTable("members")...
+// It is possible to chain the calls to navigate
+// to the next change of creation on the "members" table
+// after the first change of creation on the "members" table
+// (so the second change of creation)
+assertThat(changes).changeOfCreationOnTable("members")
+                   .changeOfCreationOnTable("members")...</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>changeOfCreationOnTable(String tableName, int index)</code>, <code>changeOfModificationOnTable(String tableName, int index)</code> and <code>changeOfDeletionOnTable(String tableName, int index)</code>
+methods with <code>tableName</code> and <code>index</code> as parameters which allows to navigate to the next change of creation, modification and deletion corresponding to the table name and index like <code>changeOnTable(String tableName, int index)</code> method</p>
+</li>
+</ul>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the change of deletion at index 2 of "members" table
+assertThat(changes).changeOfDeletionOnTable("members")
+                   .changeOfDeletionOnTable("members", 2)...
+// It is possible to chain the calls
+// to navigate to another change of deletion.
+// Here change of deletion at index 7 of "members" table
+assertThat(changes).changeOfDeletionOnTable("members", 6)
+                   .changeOfDeletionOnTable("members")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>changeOnTableWithPks(String tableName, Object&#8230;&#8203; pksValues)</code> method
+allows to navigate to the change corresponding to the table and the primary keys.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the change with primary key 1 of "members" table
+assertThat(changes).changeOnTableWithPks("members", 1)...
+// It is possible to chain the calls to navigate to the next change
+// after the change with primary key 1 of "members" table
+assertThat(changes).changeOnTableWithPks("members", 1).change()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to a change.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>                                    navigate to change
+                         +-------------+----------------------+
+                         |             |                      :
+      navigate to change |       +-----+-----+&lt;---+-----------+----------+
+      +------------------+   +--&gt;|On a Column|    |On a Value Of a Column|
+      |                  |   |   +-----+-----+---&gt;+----------------------+
+      :                  v   |         |
++-----+-----+&lt;-----+-----+---+-+&lt;------+
+|On Changes |      |On a Change|
++-----------+-----&gt;+-----+---+-+&lt;------+
+                   |     ^   |         |
+                   |     |   |   +-----+--+&lt;---+-------------------+
+ navigate to change|     |   +--&gt;|On a Row|    |On a Value Of a Row|
+                   |     |       +-----+--+---&gt;+-----------+-------+
+                   |     |             :                   |
+                   +-----+-------------+-------------------+
+                                    navigate to change</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The origin point of the <code>change(&#8230;&#8203;)</code> methods is the current Changes
+and the origin point of other methods is the Changes of origin.
+So if the method is executed from a change, a column, a row or a value
+it is like if the method was executed from these origins.</p>
+</div>
+<div class="paragraph">
+<p>That means there is an important difference.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the changes of deletion
+// Navigate to the first change of this changes of deletion
+assertThat(changes).ofDeletion().change()...
+// Navigate to the changes of deletion
+// Navigate to the first change of this changes of creation
+assertThat(changes).ofDeletion().changeOfCreation()...
+// This is equivalent to
+assertThat(changes).ofDeletion().ofAll().changeOfCreation()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>When the position is on a change, it is possible to return to the origin.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Return to the change from a column
+assertThat(changes).change().returnToChanges()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That also means that the two navigations below are equivalent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the first change
+// Return to the changes
+// Navigate to the next change
+assertThat(changes).change().returnToChanges().change()...
+// The same thing is done but the return to the changes is implicit
+assertThat(changes).change().change()...</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="changestorow"><a class="anchor" href="#changestorow"></a>To a Row</h3>
+<div class="paragraph">
+<p>These methods are described in the <a href="../../api/org/assertj/db/navigation/ToRowFromChange.html" class="xref attachment">ToRowFromChange</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>The <code>rowAtStartPoint()</code> and <code>rowAtEndPoint()</code> methods
+allows to navigate to the row at the start point and at the end point.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the row at the start point
+assertThat(changes).change().rowAtStartPoint()...
+// Navigate to the row at the end point (note that the methods can be chained)
+assertThat(changes).change().rowAtStartPoint().rowAtEndPoint()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to a row.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>                             +-----------+&lt;---+----------------------+
+                         +--&gt;|On a Column|    |On a Value Of a Column|
+                         |   +-----+--+--+---&gt;+--------------------+-+
+                         |         |  :                            :
++-----------+&lt;-----+-----+-----+&lt;--+  |                            |
+|On Changes |      |On a Change|  navigate to a row                |
++-----------+-----&gt;+-+---+-----+&lt;--+  |                            |
+                     :   |         |  v                            |
+    navigate to a row|   |   +-----+--+&lt;---+-------------------+   |
+                     |   +--&gt;|On a Row|    |On a Value Of a Row|   |
+                     +------&gt;++--+--+-+---&gt;+-----------+-------+   |
+                              :  ^  ^                  |           |
+                              |  |  |                  |           |
+                              +--+  +------------------+-----------+
+                       navigate to a row      navigate to a row</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The origin point of the <code>rowAtStartPoint()</code> and <code>rowAtEndPoint()</code> methods is the Change.
+So if the method is executed from a row, from a column or from a value
+it is like if the method was executed from the Change.</p>
+</div>
+<div class="paragraph">
+<p>When the position is on a row, it is possible to return to the origin.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Return to the change from a row
+assertThat(changes).change().rowAtStartPoint().returnToChange()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That also means that the two navigations below are equivalent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the first change
+// Navigate to the row at start point
+// Return to the change from this column
+// Navigate to the row at end point
+assertThat(changes).change().rowAtStartPoint().returnToChange().rowAtEndPoint()...
+// The same thing is done but the return to the change is implicit
+assertThat(changes).change().rowAtStartPoint().rowAtEndPoint()...</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="changestocolumn"><a class="anchor" href="#changestocolumn"></a>To a Column</h3>
+<div class="paragraph">
+<p>These methods are described in the <a href="../../api/org/assertj/db/navigation/ToColumn.html" class="xref attachment">ToColumn</a>
+and <a href="../../api/org/assertj/db/navigation/ToColumnFromChange.html" class="xref attachment">ToColumnFromChange</a> interfaces.</p>
+</div>
+<div class="paragraph">
+<p>The <code>column()</code> method allows to navigate to the next column after the column reached on the last call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first column
+assertThat(changes).change().column()...
+// It is possible to chain the calls to navigate to the next column
+// after the first column (so the second column)
+assertThat(changes).change().column().column()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>column(int index)</code> method with <code>index</code> as parameter
+allows to navigate to the column corresponding to column at the index.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the column at index 2
+assertThat(changes).change().column(2)...
+// It is possible to chain the calls to navigate to another column.
+// Here column at index 6
+assertThat(changes).change().column(2).column(6)...
+// It is possible to combine the calls to navigate to the next column
+// after the column at index 2. Here column at index 3
+assertThat(changes).change().column(2).column()...
+// It is possible to combine the calls with other navigation methods
+// Here first column
+assertThat(changes).change().rowAtStartPoint().column()...
+// Here column at index 3
+assertThat(changes).change().rowAtEndPoint().column(3)...
+// Here column at index 4 because the origin remember last navigation to a column
+assertThat(changes).change().column(3).rowAtEndPoint().column()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>column(String columnName)</code> method with <code>columnName</code> as parameter
+allows to navigate to the column corresponding to the column with the column name.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the column with the name "SURNAME"
+assertThat(changes).change().column("surname")...
+// Like for the other methods, it is possible to chain the calls
+assertThat(changes).change().column("surname").column().column(6).column("id")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>columnAmongTheModifiedOnes()</code> method allows to navigate to the next column with modifications after the column reached on the last call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first column with modifications
+assertThat(changes).change().columnAmongTheModifiedOnes()...
+// It is possible to chain the calls to navigate to the next column
+// after the first column (so the second column with modifications)
+assertThat(changes).change().columnAmongTheModifiedOnes()
+                            .columnAmongTheModifiedOnes()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>columnAmongTheModifiedOnes(int index)</code> method with <code>index</code> as parameter allows to navigate to the column with modifications corresponding to column at the index.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the column at index 2 (the third column with modifications)
+assertThat(changes).change().columnAmongTheModifiedOnes(2)...
+// It is possible to chain the calls to navigate to another column.
+// Here column at index 0 (the first column with modifications)
+assertThat(changes).change().columnAmongTheModifiedOnes(2)
+                            .columnAmongTheModifiedOnes(0)...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>columnAmongTheModifiedOnes(String columnName)</code> method with <code>columnName</code> as parameter
+allows to navigate to the column with modifications corresponding to the column with the column name.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the column with modifications and the name "SURNAME"
+assertThat(changes).change().columnAmongTheModifiedOnes("surname")...
+// Like for the other methods, it is possible to chain the calls
+assertThat(changes).change().column("surname").columnAmongTheModifiedOnes()
+                            .column(6).columnAmongTheModifiedOnes("id")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to a column.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>                       navigate to a column     navigate to a column
+                               +---+    +-----------------+-----------+
+                               |   |    |                 |           |
+                               :   v    v                 |           |
+                     +------&gt;+-+---+-----+&lt;---+-----------+----------+|
+ navigate to a column|   +--&gt;|On a Column|    |On a Value Of a Column||
+                     |   |   +-----+-----+---&gt;+----------------------+|
+                     :   |         |  ^                               |
++-----------+&lt;-----+-+---+-----+&lt;--+  |                               |
+|On Changes |      |On a Change|  navigate to a column                |
++-----------+-----&gt;+-----+-----+&lt;--+  |                               |
+                         |         |  :                               |
+                         |   +-----+--+&lt;---+-------------------+      |
+                         +--&gt;|On a Row|    |On a Value Of a Row|=-----+
+                             +--------+---&gt;+-------------------+</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The origin point of the <code>column(&#8230;&#8203;)</code> methods is the Change.
+So if the method is executed from a row, from a column or from a value
+it is like if the method was executed from the Change.</p>
+</div>
+<div class="paragraph">
+<p>When the position is on a column, it is possible to return to the origin.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Return to the change from a column
+assertThat(changes).change().column().returnToChange()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That also means that the two navigations below are equivalent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the first change
+// Navigate to the first column
+// Return to the change from this column
+// Navigate to the next column
+assertThat(changes).change().column().returnToChange().column()...
+// The same thing is done but the return to the change is implicit
+assertThat(changes).change().column().column()...</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="changestovalue"><a class="anchor" href="#changestovalue"></a>To a Value</h3>
+<div class="paragraph">
+<p>These methods are described in the <a href="../../api/org/assertj/db/navigation/ToValue.html" class="xref attachment">ToValue</a>,
+      <a href="../../api/org/assertj/db/navigation/ToValueFromColumn.html" class="xref attachment">ToValueFromColumn</a>
+and <a href="../../api/org/assertj/db/navigation/ToValueFromRow.html" class="xref attachment">ToValueFromRow</a> interfaces.</p>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to a value.</p>
+</div>
+<div class="paragraph">
+<p>The <code>value()</code> method (only available from a row) allows to navigate to the next value after the value reached on the last call.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// If it is the first call, navigate to the first value
+assertThat(changes).change().rowAtEndPoint().value()...
+// It is possible to chain the calls to navigate to the next value
+// after the first value (so the second value)
+assertThat(changes).change().rowAtEndPoint().value().value()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>value(int index)</code> method with <code>index</code> as parameter (only available from a row)
+allows to navigate to the value corresponding to value at the index.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the value at index 2
+assertThat(changes).change().rowAtEndPoint().value(2)...
+// It is possible to chain the calls to navigate to another value.
+// Here value at index 6
+assertThat(changes).change().rowAtEndPoint().value(2).value(6)...
+// It is possible to combine the calls to navigate to the next value
+// after the value at index 2. Here value at index 3
+assertThat(changes).change().rowAtEndPoint().value(2).value()...
+// Here value at index 4 because the origin remember last navigation to the row
+assertThat(changes).change().rowAtEndPoint().value(3).column(2).rowAtEndPoint().value()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>value(String columnName)</code> method with <code>columnName</code> as parameter (only available from a row)
+allows to navigate to the value of the column corresponding to the column with the column name.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the value of the column with the name "SURNAME"
+assertThat(changes).change().rowAtEndPoint().value("surname")...
+// Like for the other methods, it is possible to chain the calls
+assertThat(changes).change().rowAtEndPoint().value("surname").value().value(6).value("id")...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>valueAtStartPoint()</code> and <code>valueAtEndPoint()</code> methods (only available from a column)
+allows to navigate to the value at the start point and at the end point.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the value at the start point of the row
+assertThat(changes).change().column().valueAtStartPoint()...
+// Navigate to the value at the end point of the row (note that the methods can be chained)
+assertThat(changes).change().column().valueAtStartPoint().valueAtEndPoint()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This picture shows from where it is possible to navigate to a value.</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>                             +-------------------+
+                             |navigate to a value|
+                             :                   v
+                         +---+-------+&lt;---+------+---------------+=-+
+                     +--&gt;|On a Column|    |On a Value Of a Column|  |navigate to a value
+                     |   +-----+-----+---&gt;+----------------------+&lt;-+
+                     |         |
++-----------+&lt;-+-----+-----+&lt;--+
+|On Changes |  |On a Change|
++-----------+-&gt;+-----+-----+&lt;--+
+                     |         |
+                     |   +-----+--+&lt;---+-------------------+=-+
+                     +--&gt;|On a Row|    |On a Value Of a Row|  |navigate to a value
+                         +---+----+---&gt;+---------+---------+&lt;-+
+                             :                   ^
+                             |navigate to a value|
+                             +-------------------+</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The origin point of the <code>value(&#8230;&#8203;)</code> methods is the Row or the Column.
+So if the method is executed from a value
+it is like if the method was executed from the Row or The Column.</p>
+</div>
+<div class="paragraph">
+<p>When the position is on a value, it is possible to return to the origin.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Return to the column from a value
+assertThat(changes).change().column().valueAtEndPoint().returnToColumn()...
+// Return to the row from a value
+assertThat(changes).change().rowAtEndPoint().value().returnToRow()...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That also means that the two navigations below are equivalent.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Navigate to the first change
+// Navigate to the row at end point
+// Navigate to the first value
+// Return to the column from this value
+// Navigate to the next value
+assertThat(changes).change().rowAtEndPoint().value().returnToRow().value()...
+// The same thing is done but the return to the row is implicit
+assertThat(changes).change().rowAtEndPoint().value().value()...</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination" aria-label="Pagination">
+  <a class="pagination-link prev" href="../">
+    <span class="pagination-label">Previous</span>
+    <span class="pagination-title">Features highlight</span>
+  </a>
+  <a class="pagination-link next" href="../assertions/">
+    <span class="pagination-label">Next</span>
+    <span class="pagination-title">Assertions</span>
+  </a>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/assertj.github.io" class="footer-logo">
+        <img src="../../../../_/img/logo.png" alt="" width="28" height="28">
+        <span>AssertJ</span>
+      </a>
+      <p>Fluent assertions for Java. Open source, released under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Modules</h4>
+      <a href="../../../../assertj-core/3.27/">AssertJ Core</a>
+      <a href="../../">AssertJ DB</a>
+      <a href="../../../../assertj-guava/3.27/">AssertJ Guava</a>
+      <a href="../../../../assertj-joda-time/">AssertJ Joda Time</a>
+      <a href="../../../../assertj-swing/">AssertJ Swing</a>
+    </div>
+    <div class="footer-links">
+      <h4>Community</h4>
+      <a href="https://github.com/assertj">GitHub</a>
+      <a href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+      <a href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 AssertJ contributors</span>
+    <span>Built with <a href="https://antora.org">Antora</a> and an adapted version of its default UI (<a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL-2.0</a>)</span>
+  </div>
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script src="../../../../_/js/assertj-theme.js"></script>
+<script src="../../../../_/js/assertj-nav.js"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<link rel="stylesheet" href="../../../../pagefind/pagefind-component-ui.css">
+<style>
+/* Touch devices have no keyboard for the shortcut. Pagefind hides its other keyboard hints under the same condition. */
+@media (hover: none) { #search-field .pf-trigger-shortcut { display: none !important } }
+</style>
+<script id="pagefind-ui-script" src="../../../../pagefind/pagefind-component-ui.js" data-component="AssertJ DB" data-version="3.0.2"></script>
+<script>
+;(function () {
+  var field = document.getElementById('search-field')
+  if (!field) return
+  // Pagefind defaults to /pagefind/ which is wrong if the site is not hosted at the root of the domain
+  var script = document.getElementById('pagefind-ui-script')
+  var bundlePath = new URL('.', script.src).pathname
+  field.innerHTML =
+    '<pagefind-config bundle-path="' + bundlePath + '"></pagefind-config>' +
+    '<pagefind-modal-trigger placeholder="Search" style="display: block"></pagefind-modal-trigger>' +
+    '<pagefind-modal>' +
+    '<pagefind-modal-header><pagefind-input></pagefind-input></pagefind-modal-header>' +
+    '<pagefind-modal-body>' +
+    // show-empty: otherwise selecting a value hides all other values of that filter, so no second one could be selected
+    '<pagefind-filter-pane show-empty style="display: block; margin-bottom: 8px"></pagefind-filter-pane>' +
+    '<pagefind-summary></pagefind-summary>' +
+    '<pagefind-results></pagefind-results>' +
+    '</pagefind-modal-body>' +
+    '<pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer>' +
+    '</pagefind-modal>'
+
+  var instance = window.PagefindComponents.getInstanceManager().getInstance()
+  var current = { Component: script.dataset.component, Version: script.dataset.version }
+
+  // Pagefind requires a page to match all selected values of a filter, but a page only has a single component
+  // and version, so selecting several would never match. The filter components only understand arrays, though.
+  // shortcut: wraps a private method of the Component UI, recheck when upgrading Pagefind
+  var search = instance.__search__
+  instance.__search__ = function (term, filters) {
+    var anyOf = Object.assign({}, filters)
+    Object.keys(current).forEach(function (name) {
+      if (Array.isArray(anyOf[name]) && anyOf[name].length > 1) anyOf[name] = { any: anyOf[name] }
+    })
+    return search.call(this, term, anyOf)
+  }
+
+  // Search the component version of the current page by default. That is only known to be possible once
+  // the index has loaded: a filter may be missing or lack the value, for example if the page is not indexed.
+  // Such a page, typically the home page, searches the latest version of every component instead.
+  var initialized
+  instance.on('filters', function (filters) {
+    if (initialized) return
+    initialized = true
+    var defaults = {}
+    Object.keys(current).forEach(function (name) {
+      if (current[name] && filters.total[name] && current[name] in filters.total[name]) defaults[name] = [current[name]]
+    })
+    if (!Object.keys(defaults).length && filters.total.Version && 'latest' in filters.total.Version) defaults.Version = ['latest']
+    // also repeats a search that was started while the index was still loading and so did not use the defaults
+    if (Object.keys(defaults).length) instance.triggerFilters(defaults)
+  })
+})()
+</script>
+  </body>
+</html>

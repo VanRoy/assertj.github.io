@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Upgrading to AssertJ 4 :: AssertJ</title>
+    <link rel="prev" href="../migration/">
+    <link rel="next" href="../samples/">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="../../../_/css/site.css">
+<script>
+;(function (theme) {
+  var root = document.documentElement
+  root.setAttribute('data-theme', theme)
+  if (theme === 'dark') {
+    root.classList.add('dark-theme')
+    root.setAttribute('data-pf-theme', 'dark')
+  } else if (theme === 'yellow') {
+    root.classList.add('yellow-theme')
+  }
+  try {
+    if (localStorage.getItem('sidebar') === 'collapsed') root.classList.add('nav-collapsed')
+  } catch (e) {}
+})((function () {
+  var theme
+  try { theme = localStorage.getItem('theme') } catch (e) {}
+  if (theme === 'light' || theme === 'dark' || theme === 'yellow') return theme
+  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'yellow'
+})())
+</script>
+
+<link rel="icon" type="image/png" href="../../../_/img/favicon.png">
+
+<link rel="stylesheet" href="../../../_/css/vendor/highlightjs/railscasts.min.css">
+<link rel="stylesheet" href="../../../_/css/assertj-theme.css">
+<link rel="stylesheet" href="../../../_/css/assertj-docs.css">
+<link rel="stylesheet" href="../../../_/css/assertj-home.css">
+
+<meta name="theme-color" content="#e3c56e">
+<script>
+;(function (meta) {
+  var colors = { yellow: '#e3c56e', light: '#ffffff', dark: '#1b1f23' }
+  meta.content = colors[document.documentElement.getAttribute('data-theme')] || colors.yellow
+})(document.querySelector('meta[name="theme-color"]'))
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item brand" href="/assertj.github.io" aria-label="AssertJ home">
+        <img class="brand-logo" src="../../../_/img/logo.png" alt="" width="36" height="36">
+        <span class="brand-name">AssertJ</span>
+      </a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field"></div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="/assertj.github.io#modules">Modules</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="../../3.27/">AssertJ Core</a>
+            <a class="navbar-item" href="../../../assertj-db/3.0/">AssertJ DB</a>
+            <a class="navbar-item" href="../../../assertj-guava/3.27/">AssertJ Guava</a>
+            <a class="navbar-item" href="../../../assertj-joda-time/">AssertJ Joda Time</a>
+            <a class="navbar-item" href="../../../assertj-swing/">AssertJ Swing</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="https://github.com/assertj">Community</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+            <a class="navbar-item" href="https://github.com/assertj">GitHub</a>
+            <a class="navbar-item" href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+          </div>
+        </div>
+        <a class="navbar-item navbar-icon" href="https://github.com/assertj" title="AssertJ on GitHub" aria-label="AssertJ on GitHub">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+      <label class="theme-option" title="Yellow theme"><input type="radio" name="theme" value="yellow" autocomplete="off" aria-label="Yellow theme"><svg aria-hidden="true" focusable="false" class="drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.25c-.33 0-.64.16-.84.42C9.2 5.27 4.75 11.1 4.75 15.1 4.75 19.07 8 22.25 12 22.25s7.25-3.18 7.25-7.15c0-4-4.45-9.83-6.41-12.43a1.05 1.05 0 0 0-.84-.42zm-3.1 12.6c.41 0 .75.34.75.75 0 1.52 1.23 2.75 2.75 2.75a.75.75 0 0 1 0 1.5 4.25 4.25 0 0 1-4.25-4.25c0-.41.34-.75.75-.75z"/></svg></label>
+      <label class="theme-option" title="Light theme"><input type="radio" name="theme" value="light" autocomplete="off" aria-label="Light theme"><svg aria-hidden="true" focusable="false" class="sun" viewBox="0 0 512 512"><path fill="currentColor" d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path></svg></label>
+      <label class="theme-option" title="Dark theme"><input type="radio" name="theme" value="dark" autocomplete="off" aria-label="Dark theme"><svg aria-hidden="true" focusable="false" class="moon" viewBox="0 0 384 512"><path fill="currentColor" d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path></svg></label>
+    </div>
+  </nav>
+</header>
+<script>
+;(function () {
+  var theme = document.documentElement.getAttribute('data-theme') || 'yellow'
+  var input = document.querySelector('.theme-switcher input[value="' + theme + '"]')
+  if (input) input.checked = true
+})()
+</script>
+<div class="body">
+<div class="nav-container is-collapsible" data-component="assertj-core" data-version="4.0.0">
+  <aside class="nav">
+    <div class="panels">
+      <button type="button" class="nav-rail-toggle" aria-label="Show navigation" title="Show navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../">AssertJ Core</a>
+      <span class="version">4.0.0-SNAPSHOT</span>
+    </h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../quickstart/">Quick start</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../assertions-guide/">Core assertions guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/supported-types/">Supported type assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/assertion-description/">Assertion description</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/overriding-error-message/">Overriding error message</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/incorrect-usage/">Avoiding incorrect usage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/configuration/">Configuring AssertJ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/representation/">Controlling type formatting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/group-assertions/">Iterable and array assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/exception-assertions/">Exception assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/recursive-comparison/">Field by field recursive comparison</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/recursive-assertion/">Recursive assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/soft-assertions/">Soft assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertions-guide/assumptions/">Assumptions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../extension/">Extending assertions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../migration/">Migrating assertions</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="./">Upgrading to AssertJ 4</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../samples/">AssertJ Sample Projects</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="https://github.com/assertj/assertj/releases">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../dependency-metadata/">Dependency Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../api/index.html">Javadoc</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+      <div class="nav-collapse">
+        <button type="button" class="nav-collapse-toggle" aria-label="Collapse navigation" title="Collapse navigation" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M9.75 4 5.75 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../">AssertJ Core</a></li>
+    <li><a href="./">Upgrading to AssertJ 4</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">4.0.0-SNAPSHOT</button>
+  <div class="version-menu">
+    <a class="version is-current" href="./">4.0.0-SNAPSHOT</a>
+    <a class="version is-missing" href="../../3.28/">3.28.0-SNAPSHOT</a>
+    <a class="version is-missing" href="../../3.27/">3.27.7</a>
+  </div>
+</div>
+<div class="edit-this-page"><a href="https://github.com/assertj/assertj/edit/main/assertj-core/src/docs/antora/modules/ROOT/pages/upgrading-to-4.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Upgrading to AssertJ 4</h1>
+<div class="version-banner">
+<strong>
+        This version is still in development and not considered stable yet.
+</strong><br/>
+For the latest stable release, please see <a href="../../3.27/">AssertJ Core 3.27.7</a>!
+</div>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>This page lists the breaking changes to be aware of when upgrading from AssertJ 3.x to AssertJ 4.</p>
+</div>
+<div class="paragraph">
+<p>Most of the removed API was deprecated in AssertJ 3.x: before upgrading, compile your tests against the latest 3.x release and fix the deprecation warnings, most of them point to the replacement described below.</p>
+</div>
+<div class="paragraph">
+<p>The first part, <a href="#breaking-changes">Breaking changes</a>, covers the API changes (removed, moved or changed classes and methods) that make code written for AssertJ 3.x fail to compile.
+The second part, <a href="#behavior-changes">Behavior changes</a>, covers the assertions that still compile but behave differently, which may make some of your tests fail or pass where they did not before.</p>
+</div>
+<div class="admonitionblock important">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-important" title="Important"></i>
+</td>
+<td class="content">
+These upgrade notes are a work in progress and may not cover every change in AssertJ 4 yet.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="breaking-changes"><a class="anchor" href="#breaking-changes"></a>Breaking changes</h2>
+<div class="sectionbody">
+<div class="sect2">
+<h3 id="java-17"><a class="anchor" href="#java-17"></a>Java 17 is required</h3>
+<div class="paragraph">
+<p>AssertJ 4 requires Java 17 or newer, AssertJ 3.x only required Java 8.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="removed-entry-points"><a class="anchor" href="#removed-entry-points"></a>Removed entry points</h3>
+<div class="paragraph">
+<p>The following entry point classes have been removed, use <code>Assertions</code> (or <code>BDDAssertions</code> / <code>WithAssertions</code>) instead:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Java6Assertions</code> and <code>Java6BDDAssertions</code></p>
+</li>
+<li>
+<p><code>Java6SoftAssertions</code>, <code>Java6BDDSoftAssertions</code>, <code>Java6JUnitSoftAssertions</code> and <code>Java6JUnitBDDSoftAssertions</code>, as well as the <code>Java6StandardSoftAssertionsProvider</code> and <code>Java6BDDSoftAssertionsProvider</code> interfaces: use <code>SoftAssertions</code> and <code>BDDSoftAssertions</code></p>
+</li>
+<li>
+<p><code>AssertionsForClassTypes</code> and <code>AssertionsForInterfaceTypes</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Switching to <code>Assertions</code> is usually a matter of changing the static import:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+// after
+import static org.assertj.core.api.Assertions.assertThat;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In case of compiler ambiguity errors, use the type-specific helpers of <code>Assertions</code>, for example <code>assertThatObject(actual)</code>, <code>assertThatComparable(actual)</code> or <code>assertThatIterable(actual)</code>.</p>
+</div>
+<div class="paragraph">
+<p><code>WithAssertions.doesNotHave(Condition)</code> has been removed because it clashed with <code>AbstractAssert.doesNotHave(Condition)</code> in assertion classes implementing <code>WithAssertions</code>, use <code>Assertions.doesNotHave(Condition)</code> instead.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="removed-soft-assertions"><a class="anchor" href="#removed-soft-assertions"></a>Removed soft assertions classes</h3>
+<div class="paragraph">
+<p>JUnit 4 is no longer supported, the following classes have been removed:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>JUnitSoftAssertions</code> and <code>JUnitBDDSoftAssertions</code> (JUnit 4 rules)</p>
+</li>
+<li>
+<p><code>SoftAssertionsRule</code></p>
+</li>
+<li>
+<p><code>PreferredAssumptionException.JUNIT4</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The deprecated JUnit 5 soft assertions classes have been removed as well:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>JUnitJupiterSoftAssertions</code> and <code>JUnitJupiterBDDSoftAssertions</code></p>
+</li>
+<li>
+<p><code>org.assertj.core.api.junit.jupiter.SoftlyExtension</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Use <code>SoftAssertionsExtension</code> instead, it injects a <code>SoftAssertions</code> (or any <code>SoftAssertionsProvider</code>) field or parameter and calls <code>assertAll()</code> after each test.</p>
+</div>
+<div class="paragraph">
+<p>Before:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// JUnit 4
+@Rule
+public final JUnitSoftAssertions softly = new JUnitSoftAssertions();
+
+// JUnit 5
+@RegisterExtension
+final JUnitJupiterSoftAssertions softly = new JUnitJupiterSoftAssertions();</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">@ExtendWith(SoftAssertionsExtension.class)
+class MyTest {
+
+  @InjectSoftAssertions
+  SoftAssertions softly;
+
+  @Test
+  void my_test() {
+    softly.assertThat("Frodo").startsWith("Fro");
+    // no need to call softly.assertAll(), SoftAssertionsExtension does it
+  }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Tests that are not run with JUnit 5 can keep using <code>SoftAssertions</code> directly, either by calling <code>assertAll()</code> or with <code>SoftAssertions.assertSoftly(Consumer)</code>.</p>
+</div>
+<div class="paragraph">
+<p>Soft assertions and assumptions no longer rely on Byte Buddy proxies, so the proxy support classes <code>ErrorCollector</code>, <code>AssertJProxySetup</code> and <code>ProxifyMethodChangingTheObjectUnderTest</code> have been removed, as well as <code>Assumptions.generateAssumptionClass(Class)</code> and the <code>AbstractSoftAssertions.proxy(Class, Class, Object)</code> method (<code>SoftAssertionsProvider.proxy</code> is now a default method).
+Custom soft assertions classes that call <code>proxy(assertClass, actualClass, actual)</code> keep working: the assertion instance is now created by reflection (the assertion class needs a constructor taking the actual value) and collects its errors in the soft assertions provider.
+If you already have an assertion instance, <code>soft(assertion)</code> does the same without reflection.</p>
+</div>
+<div class="paragraph">
+<p>The protected <code>xxxForProxy</code> methods that assertion classes overrode to support soft assertions (for example <code>containsForProxy</code> or <code>extractingForProxy</code>) have been removed or renamed to <code>assertXxx</code> / <code>doXxx</code>, this only matters if you extended an AssertJ assertion class and overrode them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="assert-with-comparator"><a class="anchor" href="#assert-with-comparator"></a>Comparator methods moved to <code>AssertWithComparator</code></h3>
+<div class="paragraph">
+<p><code>usingComparator(Comparator)</code>, <code>usingComparator(Comparator, String)</code>, <code>usingEquals(BiPredicate)</code>, <code>usingEquals(BiPredicate, String)</code> and <code>usingDefaultComparator()</code> have been moved from <code>Assert</code> / <code>AbstractAssert</code> to the new <code>AssertWithComparator</code> interface and <code>AbstractAssertWithComparator</code> class.</p>
+</div>
+<div class="paragraph">
+<p>Most assertion classes extend <code>AbstractAssertWithComparator</code>, so for them nothing changes at the source level, but you need to recompile your code.</p>
+</div>
+<div class="paragraph">
+<p>The following assertions do not support comparators anymore:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Boolean</code> and <code>AtomicBoolean</code> assertions: in 3.x, <code>usingComparator</code> threw an <code>UnsupportedOperationException</code> anyway.</p>
+</li>
+<li>
+<p><code>Map</code> assertions: use <code>usingElementComparator(Comparator)</code> to compare entries, <code>usingEqualsForValues(BiPredicate)</code> to compare values, or <code>usingRecursiveComparison()</code>.</p>
+</li>
+<li>
+<p><code>Iterator</code> assertions: navigate to the remaining elements with <code>toIterable()</code> and use <code>usingComparator</code> or <code>usingElementComparator</code> on the <code>Iterable</code> assertion.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>If your code calls these methods through a variable typed as <code>Assert</code> or <code>AbstractAssert</code>, type it as <code>AssertWithComparator</code> or <code>AbstractAssertWithComparator</code> instead.
+If you wrote a custom assertion class that needs comparator support, extend <code>AbstractAssertWithComparator</code> instead of <code>AbstractAssert</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+public class EmployeeAssert extends AbstractAssert&lt;EmployeeAssert, Employee&gt; { ... }
+// after
+public class EmployeeAssert extends AbstractAssertWithComparator&lt;EmployeeAssert, Employee&gt; { ... }</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="assert-actual"><a class="anchor" href="#assert-actual"></a><code>Assert.actual()</code> added</h3>
+<div class="paragraph">
+<p><code>actual()</code>, which gives the object under test, is now declared in the <code>Assert</code> interface instead of <code>AbstractAssert</code>.
+Classes extending <code>AbstractAssert</code> are not impacted, but classes implementing <code>Assert</code> directly must now implement <code>actual()</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="removed-deprecated-assertions"><a class="anchor" href="#removed-deprecated-assertions"></a>Removed deprecated assertions</h3>
+<div class="paragraph">
+<p>The assertions below were deprecated in AssertJ 3.x and have been removed.</p>
+</div>
+<div class="sect3">
+<h4 id="removed-entry-point-methods"><a class="anchor" href="#removed-entry-point-methods"></a>Entry points and configuration</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>assertThat(Iterable, AssertFactory)</code>, <code>assertThat(Iterable, Class)</code>, <code>assertThat(List, AssertFactory)</code>, <code>assertThat(List, Class)</code> and their <code>then</code> counterparts</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">navigation methods taking an <code>InstanceOfAssertFactory</code>, for example <code>assertThat(hobbits).first(STRING)</code>, or <code>assertThat(hobbits).withElementAssert(Assertions::assertThat)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>catchThrowableOfType(ThrowingCallable, Class)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>catchThrowableOfType(Class, ThrowingCallable)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>setLenientDateParsing(boolean)</code> in <code>Assertions</code>, <code>BDDAssertions</code>, <code>WithAssertions</code> and <code>AbstractDateAssert</code>, <code>Configuration.setLenientDateParsing(boolean)</code>, <code>Configuration.lenientDateParsingEnabled()</code> and <code>Configuration.LENIENT_DATE_PARSING</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none, date strings are always parsed strictly</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>asList()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>asInstanceOf(InstanceOfAssertFactories.LIST)</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+assertThat(hobbits, StringAssert.class).first().startsWith("Fro");
+IOException e = catchThrowableOfType(() -&gt; readFile(), IOException.class);
+// after
+assertThat(hobbits).first(STRING).startsWith("Fro"); // static import of InstanceOfAssertFactories.STRING
+IOException e = catchThrowableOfType(IOException.class, () -&gt; readFile());</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="removed-object-assertions"><a class="anchor" href="#removed-object-assertions"></a><code>Object</code> assertions</h4>
+<div class="paragraph">
+<p>The shallow field by field comparison assertions have been removed in favor of the <a href="../assertions-guide/recursive-comparison/" class="xref page">recursive comparison</a>.</p>
+</div>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isEqualToComparingFieldByField(expected)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveComparison().isEqualTo(expected)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isEqualToComparingFieldByFieldRecursively(expected)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveComparison().isEqualTo(expected)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isEqualToIgnoringGivenFields(expected, fields&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveComparison().ignoringFields(fields&#8230;&#8203;).isEqualTo(expected)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isEqualToIgnoringNullFields(expected)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveComparison().ignoringActualNullFields().isEqualTo(expected)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isEqualToComparingOnlyGivenFields(expected, fields&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveComparison().comparingOnlyFields(fields&#8230;&#8203;).isEqualTo(expected)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingComparatorForFields(comparator, fields&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveComparison().withComparatorForFields(comparator, fields&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>ObjectAssert(AtomicReference)</code> constructor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>assertThat(atomicReference.get())</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+assertThat(frodo).isEqualToIgnoringGivenFields(frodoClone, "age");
+// after
+assertThat(frodo).usingRecursiveComparison()
+                 .ignoringFields("age")
+                 .isEqualTo(frodoClone);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="removed-iterable-assertions"><a class="anchor" href="#removed-iterable-assertions"></a><code>Iterable</code>, array and <code>Optional</code> assertions</h4>
+<div class="paragraph">
+<p>These apply to <code>Iterable</code>, <code>Collection</code>, <code>List</code>, object arrays and <code>AtomicReferenceArray</code> assertions.</p>
+</div>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingFieldByFieldElementComparator()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveFieldByFieldElementComparator()</code> or <code>usingRecursiveComparison()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingElementComparatorOnFields(fields&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveFieldByFieldElementComparatorOnFields(fields&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingElementComparatorIgnoringFields(fields&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveFieldByFieldElementComparatorIgnoringFields(fields&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingComparatorForElementFieldsWithNames(comparator, fields&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveComparison().withComparatorForFields(comparator, fields&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingComparatorForElementFieldsWithType(comparator, type)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>usingRecursiveComparison().withComparatorForType(comparator, type)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>containsOnlyElementsOf(iterable)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasSameElementsAs(iterable)</code> for the same semantics, or <code>isSubsetOf(iterable)</code> which is what most users expected</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasOnlyOneElementSatisfying(requirements)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>singleElement().satisfies(requirements)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Optional</code> <code>usingFieldByFieldValueComparator()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>get().usingRecursiveComparison()</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+assertThat(fellowship).usingElementComparatorIgnoringFields("age")
+                      .contains(frodo);
+// after
+assertThat(fellowship).usingRecursiveFieldByFieldElementComparatorIgnoringFields("age")
+                      .contains(frodo);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="removed-date-assertions"><a class="anchor" href="#removed-date-assertions"></a>Date and time assertions</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Date</code> <code>isEqualToIgnoringHours</code>, <code>isEqualToIgnoringMinutes</code>, <code>isEqualToIgnoringSeconds</code>, <code>isEqualToIgnoringMillis</code>, <code>isInSameHourAs</code>, <code>isInSameMinuteAs</code> and <code>isInSameSecondAs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isCloseTo(Date, long)</code> or <code>isCloseTo(Instant, long)</code>, the semantics are not exactly the same but this is the right way to compare dates with a given precision</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Date</code> <code>isWithinYear</code>, <code>isWithinMonth</code>, <code>isWithinDayOfMonth</code>, <code>isWithinDayOfWeek</code>, <code>isWithinHourOfDay</code>, <code>isWithinMinute</code>, <code>isWithinSecond</code> and <code>isWithinMillisecond</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasYear</code>, <code>hasMonth</code>, <code>hasDayOfMonth</code>, <code>hasDayOfWeek</code>, <code>hasHourOfDay</code>, <code>hasMinute</code>, <code>hasSecond</code> and <code>hasMillisecond</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Date</code> <code>isBeforeOrEqualsTo</code> and <code>isAfterOrEqualsTo</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isBeforeOrEqualTo</code> and <code>isAfterOrEqualTo</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>LocalDateTime</code>, <code>OffsetDateTime</code> and <code>ZonedDateTime</code> <code>isEqualToIgnoringHours</code>, <code>isEqualToIgnoringMinutes</code>, <code>isEqualToIgnoringSeconds</code> and <code>isEqualToIgnoringNanos</code>, <code>LocalTime</code> and <code>OffsetTime</code> <code>isEqualToIgnoringSeconds</code> and <code>isEqualToIgnoringNanos</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isCloseTo(expected, offset)</code>, for example <code>isCloseTo(expected, within(1, ChronoUnit.SECONDS))</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+assertThat(localDateTime).isEqualToIgnoringNanos(expected);
+// after
+assertThat(localDateTime).isCloseTo(expected, within(1, ChronoUnit.SECONDS));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="removed-string-assertions"><a class="anchor" href="#removed-string-assertions"></a><code>String</code>, <code>CharSequence</code> and byte array assertions</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isJavaBlank()</code> and <code>isNotJavaBlank()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isBlank()</code> and <code>isNotBlank()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isXmlEqualTo(CharSequence)</code> and <code>isXmlEqualToContentOf(File)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none, use a dedicated library such as <a href="https://github.com/xmlunit/user-guide/wiki">XMLUnit</a></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>containsIgnoringNewLines</code> and <code>isEqualToIgnoringNewLines</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">renamed to <code>containsIgnoringNewlines</code> and <code>isEqualToIgnoringNewlines</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>String</code> <code>decodedAsBase64()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>asBase64Decoded()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>byte[]</code> <code>encodedAsBase64()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>asBase64Encoded()</code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="sect3">
+<h4 id="removed-throwable-assertions"><a class="anchor" href="#removed-throwable-assertions"></a><code>Throwable</code> assertions</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getCause()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cause()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>getRootCause()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>rootCause()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasCauseReference(expected)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>cause().isSameAs(expected)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasMessageContaining(String, Object&#8230;&#8203;)</code> and <code>ThrowableAssertAlternative.withMessageContaining(String, Object&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasMessageContaining(String.format(&#8230;&#8203;))</code>, or <code>hasMessageContainingAll(values&#8230;&#8203;)</code> if you expected the values to be checked separately</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>These were removed because <code>hasMessageContaining("%s", "foo")</code> was frequently confused with <code>hasMessageContainingAll</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+assertThat(throwable).hasMessageContaining("wrong amount %s", 123);
+// after
+assertThat(throwable).hasMessageContaining(String.format("wrong amount %s", 123));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect3">
+<h4 id="removed-other-assertions"><a class="anchor" href="#removed-other-assertions"></a>Other assertions</h4>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>File</code> <code>hasContentEqualTo(File)</code> and <code>hasSameContentAs(File)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasSameTextualContentAs(File)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>File</code> <code>hasSameContentAs(File, Charset)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasSameTextualContentAs(File, Charset)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Path</code> <code>hasSameContentAs(Path)</code> and <code>hasSameContentAs(Path, Charset)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasSameTextualContentAs(Path)</code> and <code>hasSameTextualContentAs(Path, Charset)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>InputStream</code> <code>hasContentEqualTo(InputStream)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasSameContentAs(InputStream)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Class</code> <code>hasFields(String&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>hasPublicFields(String&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Map</code> <code>extracting(Object)</code> and <code>extracting(Object&#8230;&#8203;)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>extractingByKey(Object)</code> and <code>extractingByKeys(Object&#8230;&#8203;)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CompletableFuture</code> <code>hasFailed()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>isCompletedExceptionally().isNotCancelled()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CompletableFuture</code> <code>hasNotFailed()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>matches(f &#8594; !f.isCompletedExceptionally() || f.isCancelled())</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>CompletableFuture</code> <code>hasFailedWithThrowableThat()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>failsWithin(Duration)</code> (not exactly the same semantics)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>RecursiveAssertionAssert.withCollectionAssertionPolicy(CollectionAssertionPolicy)</code>, <code>RecursiveAssertionConfiguration.setCollectionAssertionPolicy</code> and <code>RecursiveAssertionConfiguration.Builder.withCollectionAssertionPolicy</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>withIterableAssertionPolicy(IterableAssertionPolicy)</code> and <code>setIterableAssertionPolicy(IterableAssertionPolicy)</code>, <code>CollectionAssertionPolicy</code> has been removed</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="sect2">
+<h3 id="custom-iterable-assertions"><a class="anchor" href="#custom-iterable-assertions"></a>Custom <code>Iterable</code> assertions and element assertion factories</h3>
+<div class="paragraph">
+<p><code>ClassBasedNavigableIterableAssert</code> and <code>ClassBasedNavigableListAssert</code> have been removed, use <code>FactoryBasedNavigableIterableAssert</code> / <code>FactoryBasedNavigableListAssert</code> or <code>withElementAssert(AssertFactory)</code> instead.
+The static <code>FactoryBasedNavigableIterableAssert.assertThat</code> and <code>FactoryBasedNavigableListAssert.assertThat</code> methods have been removed as well.</p>
+</div>
+<div class="paragraph">
+<p><code>org.assertj.core.api.iterable.Extractor</code> has been removed, use <code>java.util.function.Function</code> instead.
+<code>org.assertj.core.api.iterable.ThrowingExtractor</code> and its assertion overloads have also been removed.
+Use <code>Function</code> for extractors that do not throw checked exceptions, or <code>org.assertj.core.util.function.ThrowingFunction.of</code> to adapt a lambda or method reference that does.
+For example, replace <code>ThrowingExtractor&lt;Path, Long, IOException&gt; size = Files::size</code> with <code>ThrowingFunction&lt;Path, Long&gt; size = ThrowingFunction.of(Files::size)</code>.
+<code>ObjectAssertFactory</code> has been removed, use <code>Assertions::assertThat</code> (or <code>assertThat(Object)</code>) instead.</p>
+</div>
+<div class="paragraph">
+<p>If you extended <code>AbstractIterableAssert</code> (or one of its subclasses), the abstract method to implement is now <code>toAssert(ELEMENT value)</code> instead of <code>toAssert(ELEMENT value, String description)</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+@Override
+protected EmployeeAssert toAssert(Employee value, String description) {
+  return new EmployeeAssert(value).as(description);
+}
+// after
+@Override
+protected EmployeeAssert toAssert(Employee value) {
+  return new EmployeeAssert(value);
+}</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="generic-signatures"><a class="anchor" href="#generic-signatures"></a>Generic signature changes</h3>
+<div class="paragraph">
+<p>A few signatures have been changed in a way that may require changes to your code:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>InstanceOfAssertFactories.array(Class)</code> and <code>array2D(Class)</code> now take the component type instead of the array type:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+assertThat(value).asInstanceOf(array(String[].class));
+// after
+assertThat(value).asInstanceOf(array(String.class));</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><code>AbstractObjectAssert.extracting(Function&#8230;&#8203;)</code> now returns <code>AbstractListAssert&lt;?, List&lt;? extends T&gt;, T, ObjectAssert&lt;T&gt;&gt;</code> instead of <code>AbstractListAssert&lt;?, List&lt;?&gt;, Object, ObjectAssert&lt;Object&gt;&gt;</code>, which only matters if you assign its result to an explicitly typed variable.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The type parameters of the <code>Iterable</code>, <code>Collection</code> and <code>List</code> assertion classes and of the size assertions (<code>AbstractIterableSizeAssert</code>, <code>AbstractMapSizeAssert</code>, <code>AbstractFileSizeAssert</code>&#8230;&#8203;) are unchanged, but their class hierarchy changed (see <a href="#assert-with-comparator">Comparator methods moved to <code>AssertWithComparator</code></a>), so code extending them must be recompiled.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="comparison-strategies"><a class="anchor" href="#comparison-strategies"></a>Comparison strategies are now public API</h3>
+<div class="paragraph">
+<p>The comparison strategy classes have moved from <code>org.assertj.core.internal</code> to <code>org.assertj.core.api.comparisonstrategy</code>, update your imports:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>ComparisonStrategy</code></p>
+</li>
+<li>
+<p><code>AbstractComparisonStrategy</code></p>
+</li>
+<li>
+<p><code>StandardComparisonStrategy</code></p>
+</li>
+<li>
+<p><code>ComparatorBasedComparisonStrategy</code></p>
+</li>
+<li>
+<p><code>IterableElementComparisonStrategy</code></p>
+</li>
+<li>
+<p><code>ObjectArrayElementComparisonStrategy</code></p>
+</li>
+<li>
+<p><code>AtomicReferenceArrayElementComparisonStrategy</code></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The error message factory methods taking a <code>ComparisonStrategy</code> (for example <code>ShouldContain.shouldContain(actual, expected, notFound, comparisonStrategy)</code>) now take the <code>org.assertj.core.api.comparisonstrategy.ComparisonStrategy</code>.</p>
+</div>
+<div class="paragraph">
+<p>The protected <code>usingComparisonStrategy(ComparisonStrategy)</code> method of <code>AbstractIterableAssert</code> and <code>AbstractListAssert</code> has been removed, as well as <code>AbstractAssert.areEqual(Object, Object)</code>.</p>
+</div>
+<div class="sect3">
+<h4 id="comparator-based-comparison-strategy"><a class="anchor" href="#comparator-based-comparison-strategy"></a><code>ComparatorBasedComparisonStrategy</code> no longer accepts a <code>DescribableComparator</code></h4>
+<div class="paragraph">
+<p><code>ComparatorBasedComparisonStrategy</code> has moved from <code>org.assertj.core.internal</code> to <code>org.assertj.core.api.comparisonstrategy</code>, and its <code>ComparatorBasedComparisonStrategy(DescribableComparator)</code> constructor has been removed.
+<code>DescribableComparator</code> was an internal class and is no longer part of <code>assertj-core</code>.</p>
+</div>
+<div class="paragraph">
+<p>Use the constructor taking the comparator and its description instead.
+If your comparator extended <code>DescribableComparator</code>, implement <code>Comparator</code> directly and pass its description explicitly.</p>
+</div>
+<div class="paragraph">
+<p>Before:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">import org.assertj.core.internal.ComparatorBasedComparisonStrategy;
+
+new ComparatorBasedComparisonStrategy(myDescribableComparator);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>After:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">import org.assertj.core.api.comparisonstrategy.ComparatorBasedComparisonStrategy;
+
+new ComparatorBasedComparisonStrategy(myComparator, "my comparator description");</code></pre>
+</div>
+</div>
+<div class="admonitionblock note">
+<table>
+<tr>
+<td class="icon">
+<i class="fa icon-note" title="Note"></i>
+</td>
+<td class="content">
+The single-argument <code>ComparatorBasedComparisonStrategy(Comparator)</code> constructor also compiles, but it sets no description: assertion error messages then show the comparator&#8217;s <code>toString()</code> instead, unquoted.
+Pass the description explicitly to keep the error messages unchanged.
+</td>
+</tr>
+</table>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="recursive-comparison"><a class="anchor" href="#recursive-comparison"></a>Recursive comparison</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>DefaultRecursiveComparisonIntrospectionStrategy</code> has been renamed to <code>LegacyRecursiveComparisonIntrospectionStrategy</code>, and the default introspection strategy is now <code>ComparingFields</code>, which only reads fields.
+The legacy strategy read properties first then fields, which was inconsistent when a property and its field differed.
+<code>RecursiveComparisonConfiguration.DEFAULT_RECURSIVE_COMPARISON_INTROSPECTION_STRATEGY</code> is now typed as <code>RecursiveComparisonIntrospectionStrategy</code>.
+To keep the 3.x behavior, use the legacy strategy explicitly:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">assertThat(actual).usingRecursiveComparison()
+                  .withIntrospectionStrategy(new LegacyRecursiveComparisonIntrospectionStrategy())
+                  .isEqualTo(expected);</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><code>DualValue</code>: the <code>isActualFieldXxx()</code> and <code>isExpectedFieldXxx()</code> methods have been renamed to <code>isActualXxx()</code> and <code>isExpectedXxx()</code> (for example <code>isActualFieldAnIterable()</code> &#8594; <code>isActualAnIterable()</code>), and the constructors now take the parent <code>DualValue</code>.</p>
+</li>
+<li>
+<p><code>FieldLocation.matches(String)</code> and <code>matches(FieldLocation)</code> have been removed, use <code>exactlyMatches(String)</code> / <code>exactlyMatches(FieldLocation)</code> instead.</p>
+</li>
+<li>
+<p><code>RecursiveComparisonConfiguration.getComparatorForType(Class)</code> has been removed, use <code>getTypeComparators()</code> instead, and <code>hasComparatorForType(Class)</code> is no longer public.</p>
+</li>
+<li>
+<p><code>ComparingProperties.gettersIncludingInheritedOf(Class)</code> has been removed.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="error-package"><a class="anchor" href="#error-package"></a><code>org.assertj.core.error</code> changes</h3>
+<div class="paragraph">
+<p>These changes matter if you write custom assertions with your own error messages:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>AssertionErrorFactory</code> has been removed, use <code>AssertionErrorCreator</code> instead.
+<code>AssertionErrorCreator</code> is no longer extendable and its public constructor has been removed, use <code>AssertionErrorCreator.instance()</code> instead.
+<code>multipleAssertionsError(Description, List)</code> has been replaced by <code>multipleAssertionsError(Description, Object, List)</code>, and <code>multipleSoftAssertionsError(List)</code> and <code>tryThrowingMultipleFailuresError(List)</code> have been removed.</p>
+</li>
+<li>
+<p><code>AssertionErrorMessagesAggregrator</code> (misspelled) has been removed, use <code>AssertionErrorMessagesAggregator</code> instead.</p>
+</li>
+<li>
+<p><code>AssertJMultipleFailuresError</code> has been removed in favor of <code>MultipleAssertionsError</code>, whose constructor now takes the description, the object under test and the errors: <code>MultipleAssertionsError(Description, Object, List)</code>.</p>
+</li>
+<li>
+<p><code>DigestDiff</code>, <code>BinaryDiffResult</code> and <code>IndexedDiff</code> have moved from <code>org.assertj.core.internal</code> to <code>org.assertj.core.error</code>.</p>
+</li>
+<li>
+<p><code>BasicErrorMessageFactory.create()</code> and <code>create(Description)</code> are now default methods of <code>ErrorMessageFactory</code>: calls keep working but you need to recompile.</p>
+</li>
+<li>
+<p><code>ShouldBeEqual.newAssertionError(Description, Representation)</code> has been removed, and the <code>ShouldBeEqual</code> constructor is now protected, use the <code>ShouldBeEqual.shouldBeEqual(&#8230;&#8203;)</code> factory methods instead.</p>
+</li>
+<li>
+<p><code>UnsatisfiedRequirement(Object, String)</code> and <code>ElementsShouldSatisfy.unsatisfiedRequirement(Object, String)</code> have been removed, use <code>new UnsatisfiedRequirement(Object, AssertionError)</code> instead.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="util-package"><a class="anchor" href="#util-package"></a><code>org.assertj.core.util</code> changes</h3>
+<div class="paragraph">
+<p>The <code>org.assertj.core.util</code> package is meant for AssertJ internal use, the following classes and methods have been removed:</p>
+</div>
+<table class="tableblock frame-none grid-rows stripes-odd stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Removed</th>
+<th class="tableblock halign-left valign-top">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>org.assertj.core.util.CheckReturnValue</code> and <code>org.assertj.core.util.CanIgnoreReturnValue</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>org.assertj.core.annotation.CheckReturnValue</code> and <code>org.assertj.core.annotation.CanIgnoreReturnValue</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>VisibleForTesting</code>, <code>BigIntegerComparator</code> and <code>xml.XmlStringPrettyFormatter</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">none</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>DateUtil</code> <code>newIsoDateFormat</code>, <code>newIsoDateTimeFormat</code>, <code>newTimestampDateFormat</code>&#8230;&#8203; <code>DateFormat</code> factories, <code>formatAsDatetime</code>, <code>formatAsDatetimeWithMs</code>, <code>parse</code>, <code>parseDatetime</code> and <code>parseDatetimeWithMs</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>java.time</code> formatters and parsers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Files.temporaryFolder()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JUnit 5 <code>@TempDir</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Files.delete(File)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>java.nio.file.Files.delete(Path)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Lists.emptyList()</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Collections.emptyList()</code> or <code>List.of()</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Maps.format(Map)</code> and <code>Maps.format(Representation, Map)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>StandardRepresentation.toStringOf(Map)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Objects.areEqual(Object, Object)</code> and <code>Objects.areEqualArrays(Object, Object)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>java.util.Objects.deepEquals(Object, Object)</code></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Preconditions.checkNotNull(Object)</code> and <code>checkNotNull(Object, String)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>java.util.Objects.requireNonNull</code></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>introspection.PropertyOrFieldSupport</code> and <code>configuration.PreferredAssumptionException</code> can no longer be extended.</p>
+</div>
+<div class="paragraph">
+<p><code>StandardRepresentation.unambiguousToStringOf(Object)</code> has been removed, <code>unambiguousToStringOf(Object)</code> is now a default method of <code>Representation</code> delegating to <code>unambiguousToStringOf(Object, boolean)</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="internal-packages"><a class="anchor" href="#internal-packages"></a>Internal packages</h3>
+<div class="paragraph">
+<p><code>org.assertj.core.internal</code> has never been part of the public API, and most of it has been removed in AssertJ 4: the assertion logic previously in classes like <code>Objects</code>, <code>Iterables</code>, <code>Strings</code>, <code>Dates</code>, <code>Files</code>, <code>Maps</code> or <code>Failures</code> now lives in the assertion classes themselves, and the deprecated field comparators (<code>FieldByFieldComparator</code>, <code>IgnoringFieldsComparator</code>, <code>OnFieldsComparator</code>) are gone.</p>
+</div>
+<div class="paragraph">
+<p>The protected fields that gave access to these classes (for example <code>objects</code> in <code>AbstractAssert</code>, <code>iterables</code> in <code>AbstractIterableAssert</code> or <code>arrays</code> in the primitive array assertions) have been removed too.
+If your custom assertions used them, call the corresponding AssertJ assertions instead, for example <code>assertThat(actual.getItems()).contains(item)</code> instead of <code>iterables.assertContains(info, actual.getItems(), new Object[] { item })</code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="behavior-changes"><a class="anchor" href="#behavior-changes"></a>Behavior changes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The changes below do not break compilation, but some of your tests may now fail, or pass where they failed before.</p>
+</div>
+<div class="sect2">
+<h3 id="all-match-on-empty"><a class="anchor" href="#all-match-on-empty"></a><code>allMatch</code> and <code>allSatisfy</code> fail on an empty <code>Iterable</code> or array</h3>
+<div class="paragraph">
+<p><code>allMatch</code> and <code>allSatisfy</code> used to pass on an empty <code>Iterable</code> or array, since there was no element to check, which was confusing: the assertions below passed in 3.x although they contradict each other.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">List&lt;String&gt; emptyList = List.of();
+// both fail in AssertJ 4
+assertThat(emptyList).allMatch(s -&gt; s.contains("error"))
+                     .allMatch(s -&gt; !s.contains("error"));</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>If an empty <code>Iterable</code> or array is a valid case, check it explicitly, for example with <code>satisfiesAnyOf</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">assertThat(actual).satisfiesAnyOf(list -&gt; assertThat(list).isEmpty(),
+                                  list -&gt; assertThat(list).allMatch(s -&gt; s.contains("error")));</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This applies to <code>Iterable</code>, object array and <code>AtomicReferenceArray</code> assertions, <code>Map</code> assertions are unchanged.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="catch-throwable"><a class="anchor" href="#catch-throwable"></a><code>catchThrowable</code> and its variants fail if no exception is thrown</h3>
+<div class="paragraph">
+<p><code>catchThrowable</code> and <code>catchThrowableOfType</code> used to return <code>null</code> when the given code did not throw anything, they now fail with an <code>Expecting code to raise a &#8230;&#8203;</code> error.
+The same goes for <code>catchException</code>, <code>catchRuntimeException</code>, <code>catchNullPointerException</code>, <code>catchIllegalArgumentException</code>, <code>catchIOException</code>, <code>catchReflectiveOperationException</code>, <code>catchIllegalStateException</code> and <code>catchIndexOutOfBoundsException</code>.</p>
+</div>
+<div class="paragraph">
+<p>To check that some code does not throw any exception, use <code>assertThatNoException()</code> or <code>assertThatCode(&#8230;&#8203;)</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// before
+assertThat(catchThrowable(() -&gt; service.process())).isNull();
+// after
+assertThatNoException().isThrownBy(() -&gt; service.process());</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="recursive-comparison-behavior"><a class="anchor" href="#recursive-comparison-behavior"></a>Recursive comparison</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>As described in <a href="#recursive-comparison">Recursive comparison</a>, the default introspection strategy is now <code>ComparingFields</code>, which only reads fields.</p>
+</li>
+<li>
+<p>When actual and expected are not of the same type, the actual fields that are not in expected <strong>and</strong> the expected fields that are not in actual are now reported as differences.
+In 3.x, comparing an object with an expected object having more fields passed as long as the common fields matched.
+To compare only the fields declared in both objects, specify them with <code>comparingOnlyFields</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Person has a name field, PersonDto has name and id fields
+// passed in 3.x, fails in AssertJ 4 since id is not in Person
+assertThat(person).usingRecursiveComparison()
+                  .isEqualTo(personDto);
+// passes in AssertJ 4
+assertThat(person).usingRecursiveComparison()
+                  .comparingOnlyFields("name")
+                  .isEqualTo(personDto);</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><code>withStrictTypeChecking()</code> now requires actual and expected values to have the same type.
+In 3.x, an expected value whose type was a subtype of the actual value type was accepted.</p>
+</li>
+<li>
+<p>Throwables are now compared by message, cause and suppressed exceptions, so two different exceptions of the same type with the same message are equal.
+In 3.x, they were compared with <code>equals</code>, that is by reference.</p>
+</li>
+<li>
+<p>Map keys are now compared recursively instead of with <code>equals</code>, a map key matches if it is recursively equal to the expected key.</p>
+</li>
+<li>
+<p>Comparing a proxied value (for example a Hibernate lazy-loading proxy) with a non proxied value now throws an <code>IllegalArgumentException</code>, as AssertJ can&#8217;t access the proxied real value.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="number-assertions"><a class="anchor" href="#number-assertions"></a>Number assertions</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Without a custom comparator, <code>isLessThan(double)</code>, <code>isGreaterThan(double)</code>, <code>isPositive()</code>, <code>isNegative()</code>, <code>isNotPositive()</code> and <code>isNotNegative()</code> (and their <code>float</code> counterparts) now use the primitive <code>&lt;</code> and <code>&gt;</code> operators instead of <code>Double.compareTo</code> / <code>Float.compareTo</code>:</p>
+<div class="ulist">
+<ul>
+<li>
+<p>any comparison with <code>NaN</code> fails: <code>assertThat(Double.NaN).isGreaterThan(1.0)</code> and <code>assertThat(Double.NaN).isPositive()</code> passed in 3.x,</p>
+</li>
+<li>
+<p><code>0.0</code> and <code>-0.0</code> are equal, so <code>-0.0</code> is neither positive nor negative, and a boxed <code>-0.0</code> is zero,</p>
+</li>
+<li>
+<p>the comparison methods taking boxed values (<code>Double</code>, <code>Float</code>) keep the <code>compareTo</code> semantics.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p><code>isCloseTo</code> and <code>isNotCloseTo</code>, with an offset or a percentage, now compute the difference exactly.
+The difference between whole numbers could overflow (for example between <code>Integer.MIN_VALUE</code> and <code>Integer.MAX_VALUE</code>), making <code>isCloseTo</code> pass for numbers far apart, and <code>double</code> / <code>float</code> differences were rounded, so results could change for values at the boundary of the offset or percentage.</p>
+</li>
+<li>
+<p><code>withPercentage</code> now rejects <code>NaN</code> and infinite percentages with an <code>IllegalArgumentException</code>.</p>
+</li>
+<li>
+<p><code>isNotCloseTo</code> with a strict offset (<code>byLessThan</code>) now fails for <code>NaN</code> and for an infinity compared with itself, as <code>isCloseTo</code> already passed for them.</p>
+</li>
+<li>
+<p>Assertions on a <code>null</code> actual that threw a <code>NullPointerException</code>, like <code>isLessThanOrEqualTo(double)</code> or <code>isEven()</code>, now fail with an "actual is null" error.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="temporal-assertions"><a class="anchor" href="#temporal-assertions"></a>Date and time assertions</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>Date</code> assertions taking a date as a <code>String</code> now parse it with the <code>java.time</code> ISO parsers (<code>OffsetDateTime</code>, <code>LocalDateTime</code>, <code>LocalDate</code>) and <code>Timestamp.valueOf</code> instead of <code>SimpleDateFormat</code>.
+The supported patterns are the same, but the parsing is stricter: for example a time zone offset must be written <code>+01:00</code> or <code>Z</code>, <code>+0100</code> is not accepted anymore.
+Register the format you need with <code>registerCustomDateFormat</code>:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">Assertions.registerCustomDateFormat("yyyy-MM-dd'T'HH:mm:ssZ");
+assertThat(date).isEqualTo("2026-12-13T10:15:30+0100");</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p>A comparator set with <code>usingComparator</code> is now used by <code>isBefore</code>, <code>isBeforeOrEqualTo</code>, <code>isAfter</code> and <code>isAfterOrEqualTo</code> of <code>Instant</code>, <code>LocalDate</code>, <code>LocalTime</code>, <code>OffsetTime</code> and <code>YearMonth</code> assertions, which used to ignore it.</p>
+</li>
+<li>
+<p><code>OffsetTime</code> <code>isBetween</code> and <code>isStrictlyBetween</code> now compare instants, like <code>isBefore</code> and <code>isAfter</code>, so two values representing the same instant in different offsets are equal.</p>
+</li>
+<li>
+<p><code>isEqualTo</code> with a value of another type on <code>LocalDateTime</code>, <code>OffsetDateTime</code> and <code>ZonedDateTime</code> assertions now fails (and <code>isNotEqualTo</code> passes) instead of throwing a <code>ClassCastException</code>.</p>
+</li>
+<li>
+<p>The <code>LocalDateTime</code>, <code>OffsetDateTime</code> and <code>ZonedDateTime</code> assertions reached by navigation (<code>asInstanceOf</code>, <code>first()</code>, <code>extractingByKey</code>&#8230;&#8203;) now keep their default time-line comparator.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="object-assertions-behavior"><a class="anchor" href="#object-assertions-behavior"></a>Object assertions</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>hasNoNullFieldsOrPropertiesExcept</code> now fails if one of the given fields to ignore does not exist.</p>
+</li>
+<li>
+<p><code>extracting</code> with field or property names on an <code>Iterable</code> of maps now returns <code>null</code> for a missing map key instead of throwing an <code>IntrospectionError</code>, like <code>Map.get</code> does.</p>
+</li>
+<li>
+<p><code>hasOnlyFields</code> only checks public fields when private field extraction is disabled with <code>Assertions.setAllowExtractingPrivateFields(false)</code>.</p>
+</li>
+<li>
+<p><code>hasToString</code> and <code>doesNotHaveToString</code> now handle a <code>toString()</code> returning <code>null</code> instead of throwing a <code>NullPointerException</code>.</p>
+</li>
+<li>
+<p><code>returns</code> and <code>doesNotReturn</code> no longer compare the returned value with the comparator set with <code>usingComparator</code>, which is meant for actual, only comparators registered with <code>usingComparatorForType</code> apply.</p>
+</li>
+<li>
+<p><code>usingComparator</code> on <code>AtomicInteger</code>, <code>AtomicLong</code> and <code>LongAdder</code> assertions now applies the comparator to the atomic holder as its type says, value assertions like <code>hasValueGreaterThan</code> used to throw a <code>ClassCastException</code> unless the comparator only relied on <code>Number</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="other-assertions-behavior"><a class="anchor" href="#other-assertions-behavior"></a>Other assertions</h3>
+<div class="ulist">
+<ul>
+<li>
+<p><code>File</code>, <code>Path</code> and <code>InputStream</code> <code>hasContent</code> now take trailing newlines into account: <code>"abc\n"</code> and <code>"abc"</code> are no longer considered the same content, while <code>\n</code>, <code>\r</code> and <code>\r\n</code> are still equivalent line terminators.</p>
+</li>
+<li>
+<p><code>Class</code> <code>hasPublicMethods</code> now reports methods that exist but are not public, together with the missing ones.</p>
+</li>
+<li>
+<p><code>hasSameClassAs</code> and <code>doesNotHaveSameClassAs</code> on <code>Stream</code> assertions now compare the class of the stream instead of the internal list AssertJ wraps it in.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="soft-assertions-behavior"><a class="anchor" href="#soft-assertions-behavior"></a>Soft assertions</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>When a navigation method fails in soft assertions mode, for example <code>first()</code> on an empty list or <code>succeedsWithin</code> on a future that does not complete, the assertions chained after it are skipped instead of failing with additional, misleading errors.</p>
+</li>
+<li>
+<p>Soft assertions errors honor <code>Assertions.setMaxStackTraceElementsDisplayed</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="error-messages"><a class="anchor" href="#error-messages"></a>Error messages</h3>
+<div class="paragraph">
+<p>Several error messages have been improved, tests checking the exact AssertJ error messages may need to be updated:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>multi-line values are indented consistently,</p>
+</li>
+<li>
+<p><code>satisfies</code> and <code>satisfiesAnyOf</code> errors include the object under test,</p>
+</li>
+<li>
+<p>class names include their package when two classes with the same simple name are involved,</p>
+</li>
+<li>
+<p>map entry errors no longer show values for missing keys,</p>
+</li>
+<li>
+<p>recursive comparison errors describe the differences more clearly.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination" aria-label="Pagination">
+  <a class="pagination-link prev" href="../migration/">
+    <span class="pagination-label">Previous</span>
+    <span class="pagination-title">Migrating assertions</span>
+  </a>
+  <a class="pagination-link next" href="../samples/">
+    <span class="pagination-label">Next</span>
+    <span class="pagination-title">AssertJ Sample Projects</span>
+  </a>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/assertj.github.io" class="footer-logo">
+        <img src="../../../_/img/logo.png" alt="" width="28" height="28">
+        <span>AssertJ</span>
+      </a>
+      <p>Fluent assertions for Java. Open source, released under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Modules</h4>
+      <a href="../../3.27/">AssertJ Core</a>
+      <a href="../../../assertj-db/3.0/">AssertJ DB</a>
+      <a href="../../../assertj-guava/3.27/">AssertJ Guava</a>
+      <a href="../../../assertj-joda-time/">AssertJ Joda Time</a>
+      <a href="../../../assertj-swing/">AssertJ Swing</a>
+    </div>
+    <div class="footer-links">
+      <h4>Community</h4>
+      <a href="https://github.com/assertj">GitHub</a>
+      <a href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+      <a href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 AssertJ contributors</span>
+    <span>Built with <a href="https://antora.org">Antora</a> and an adapted version of its default UI (<a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL-2.0</a>)</span>
+  </div>
+</footer>
+<script id="site-script" src="../../../_/js/site.js" data-ui-root-path="../../../_"></script>
+<script src="../../../_/js/assertj-theme.js"></script>
+<script src="../../../_/js/assertj-nav.js"></script>
+<script async src="../../../_/js/vendor/highlight.js"></script>
+<link rel="stylesheet" href="../../../pagefind/pagefind-component-ui.css">
+<style>
+/* Touch devices have no keyboard for the shortcut. Pagefind hides its other keyboard hints under the same condition. */
+@media (hover: none) { #search-field .pf-trigger-shortcut { display: none !important } }
+</style>
+<script id="pagefind-ui-script" src="../../../pagefind/pagefind-component-ui.js" data-component="AssertJ Core" data-version="4.0.0-SNAPSHOT"></script>
+<script>
+;(function () {
+  var field = document.getElementById('search-field')
+  if (!field) return
+  // Pagefind defaults to /pagefind/ which is wrong if the site is not hosted at the root of the domain
+  var script = document.getElementById('pagefind-ui-script')
+  var bundlePath = new URL('.', script.src).pathname
+  field.innerHTML =
+    '<pagefind-config bundle-path="' + bundlePath + '"></pagefind-config>' +
+    '<pagefind-modal-trigger placeholder="Search" style="display: block"></pagefind-modal-trigger>' +
+    '<pagefind-modal>' +
+    '<pagefind-modal-header><pagefind-input></pagefind-input></pagefind-modal-header>' +
+    '<pagefind-modal-body>' +
+    // show-empty: otherwise selecting a value hides all other values of that filter, so no second one could be selected
+    '<pagefind-filter-pane show-empty style="display: block; margin-bottom: 8px"></pagefind-filter-pane>' +
+    '<pagefind-summary></pagefind-summary>' +
+    '<pagefind-results></pagefind-results>' +
+    '</pagefind-modal-body>' +
+    '<pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer>' +
+    '</pagefind-modal>'
+
+  var instance = window.PagefindComponents.getInstanceManager().getInstance()
+  var current = { Component: script.dataset.component, Version: script.dataset.version }
+
+  // Pagefind requires a page to match all selected values of a filter, but a page only has a single component
+  // and version, so selecting several would never match. The filter components only understand arrays, though.
+  // shortcut: wraps a private method of the Component UI, recheck when upgrading Pagefind
+  var search = instance.__search__
+  instance.__search__ = function (term, filters) {
+    var anyOf = Object.assign({}, filters)
+    Object.keys(current).forEach(function (name) {
+      if (Array.isArray(anyOf[name]) && anyOf[name].length > 1) anyOf[name] = { any: anyOf[name] }
+    })
+    return search.call(this, term, anyOf)
+  }
+
+  // Search the component version of the current page by default. That is only known to be possible once
+  // the index has loaded: a filter may be missing or lack the value, for example if the page is not indexed.
+  // Such a page, typically the home page, searches the latest version of every component instead.
+  var initialized
+  instance.on('filters', function (filters) {
+    if (initialized) return
+    initialized = true
+    var defaults = {}
+    Object.keys(current).forEach(function (name) {
+      if (current[name] && filters.total[name] && current[name] in filters.total[name]) defaults[name] = [current[name]]
+    })
+    if (!Object.keys(defaults).length && filters.total.Version && 'latest' in filters.total.Version) defaults.Version = ['latest']
+    // also repeats a search that was started while the index was still loading and so did not use the defaults
+    if (Object.keys(defaults).length) instance.triggerFilters(defaults)
+  })
+})()
+</script>
+  </body>
+</html>

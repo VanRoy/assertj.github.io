@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Overriding error message :: AssertJ</title>
+    <link rel="prev" href="../assertion-description/">
+    <link rel="next" href="../incorrect-usage/">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="../../../../_/css/site.css">
+<script>
+;(function (theme) {
+  var root = document.documentElement
+  root.setAttribute('data-theme', theme)
+  if (theme === 'dark') {
+    root.classList.add('dark-theme')
+    root.setAttribute('data-pf-theme', 'dark')
+  } else if (theme === 'yellow') {
+    root.classList.add('yellow-theme')
+  }
+  try {
+    if (localStorage.getItem('sidebar') === 'collapsed') root.classList.add('nav-collapsed')
+  } catch (e) {}
+})((function () {
+  var theme
+  try { theme = localStorage.getItem('theme') } catch (e) {}
+  if (theme === 'light' || theme === 'dark' || theme === 'yellow') return theme
+  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'yellow'
+})())
+</script>
+
+<link rel="icon" type="image/png" href="../../../../_/img/favicon.png">
+
+<link rel="stylesheet" href="../../../../_/css/vendor/highlightjs/railscasts.min.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-theme.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-docs.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-home.css">
+
+<meta name="theme-color" content="#e3c56e">
+<script>
+;(function (meta) {
+  var colors = { yellow: '#e3c56e', light: '#ffffff', dark: '#1b1f23' }
+  meta.content = colors[document.documentElement.getAttribute('data-theme')] || colors.yellow
+})(document.querySelector('meta[name="theme-color"]'))
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item brand" href="/assertj.github.io" aria-label="AssertJ home">
+        <img class="brand-logo" src="../../../../_/img/logo.png" alt="" width="36" height="36">
+        <span class="brand-name">AssertJ</span>
+      </a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field"></div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="/assertj.github.io#modules">Modules</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="../../../3.27/">AssertJ Core</a>
+            <a class="navbar-item" href="../../../../assertj-db/3.0/">AssertJ DB</a>
+            <a class="navbar-item" href="../../../../assertj-guava/3.27/">AssertJ Guava</a>
+            <a class="navbar-item" href="../../../../assertj-joda-time/">AssertJ Joda Time</a>
+            <a class="navbar-item" href="../../../../assertj-swing/">AssertJ Swing</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="https://github.com/assertj">Community</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+            <a class="navbar-item" href="https://github.com/assertj">GitHub</a>
+            <a class="navbar-item" href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+          </div>
+        </div>
+        <a class="navbar-item navbar-icon" href="https://github.com/assertj" title="AssertJ on GitHub" aria-label="AssertJ on GitHub">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+      <label class="theme-option" title="Yellow theme"><input type="radio" name="theme" value="yellow" autocomplete="off" aria-label="Yellow theme"><svg aria-hidden="true" focusable="false" class="drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.25c-.33 0-.64.16-.84.42C9.2 5.27 4.75 11.1 4.75 15.1 4.75 19.07 8 22.25 12 22.25s7.25-3.18 7.25-7.15c0-4-4.45-9.83-6.41-12.43a1.05 1.05 0 0 0-.84-.42zm-3.1 12.6c.41 0 .75.34.75.75 0 1.52 1.23 2.75 2.75 2.75a.75.75 0 0 1 0 1.5 4.25 4.25 0 0 1-4.25-4.25c0-.41.34-.75.75-.75z"/></svg></label>
+      <label class="theme-option" title="Light theme"><input type="radio" name="theme" value="light" autocomplete="off" aria-label="Light theme"><svg aria-hidden="true" focusable="false" class="sun" viewBox="0 0 512 512"><path fill="currentColor" d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path></svg></label>
+      <label class="theme-option" title="Dark theme"><input type="radio" name="theme" value="dark" autocomplete="off" aria-label="Dark theme"><svg aria-hidden="true" focusable="false" class="moon" viewBox="0 0 384 512"><path fill="currentColor" d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path></svg></label>
+    </div>
+  </nav>
+</header>
+<script>
+;(function () {
+  var theme = document.documentElement.getAttribute('data-theme') || 'yellow'
+  var input = document.querySelector('.theme-switcher input[value="' + theme + '"]')
+  if (input) input.checked = true
+})()
+</script>
+<div class="body">
+<div class="nav-container is-collapsible" data-component="assertj-core" data-version="4.0.0">
+  <aside class="nav">
+    <div class="panels">
+      <button type="button" class="nav-rail-toggle" aria-label="Show navigation" title="Show navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../">AssertJ Core</a>
+      <span class="version">4.0.0-SNAPSHOT</span>
+    </h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../quickstart/">Quick start</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../">Core assertions guide</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../supported-types/">Supported type assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assertion-description/">Assertion description</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="./">Overriding error message</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../incorrect-usage/">Avoiding incorrect usage</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../configuration/">Configuring AssertJ</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../representation/">Controlling type formatting</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../group-assertions/">Iterable and array assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../exception-assertions/">Exception assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../recursive-comparison/">Field by field recursive comparison</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../recursive-assertion/">Recursive assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../soft-assertions/">Soft assertions</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../assumptions/">Assumptions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../extension/">Extending assertions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../migration/">Migrating assertions</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../upgrading-to-4/">Upgrading to AssertJ 4</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../samples/">AssertJ Sample Projects</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="https://github.com/assertj/assertj/releases">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../dependency-metadata/">Dependency Metadata</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../api/index.html">Javadoc</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+      <div class="nav-collapse">
+        <button type="button" class="nav-collapse-toggle" aria-label="Collapse navigation" title="Collapse navigation" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M9.75 4 5.75 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../">AssertJ Core</a></li>
+    <li><a href="../">Core assertions guide</a></li>
+    <li><a href="./">Overriding error message</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">4.0.0-SNAPSHOT</button>
+  <div class="version-menu">
+    <a class="version is-current" href="./">4.0.0-SNAPSHOT</a>
+    <a class="version" href="../../../3.28/assertions-guide/overriding-error-message/">3.28.0-SNAPSHOT</a>
+    <a class="version" href="../../../3.27/assertions-guide/overriding-error-message/">3.27.7</a>
+  </div>
+</div>
+<div class="edit-this-page"><a href="https://github.com/assertj/assertj/edit/main/assertj-core/src/docs/antora/modules/ROOT/pages/assertions-guide/overriding-error-message.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Overriding error message</h1>
+<div class="version-banner">
+<strong>
+        This version is still in development and not considered stable yet.
+</strong><br/>
+For the latest stable release, please see <a href="../../../3.27/assertions-guide/overriding-error-message/">AssertJ Core 3.27.7</a>!
+</div>
+<div id="preamble">
+<div class="sectionbody">
+<div class="paragraph">
+<p>AssertJ tries its best to give helpful error messages, but you can always change it with <code>overridingErrorMessage()</code> or <code>withFailMessage()</code>.</p>
+</div>
+<div class="paragraph">
+<p>Example with this failing test:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">TolkienCharacter frodo = new TolkienCharacter("Frodo", 33, Race.HOBBIT);
+TolkienCharacter sam = new TolkienCharacter("Sam", 38, Race.HOBBIT);
+// failing assertion, remember to call withFailMessage/overridingErrorMessage before the assertion!
+assertThat(frodo.getAge()).withFailMessage("should be %s", frodo)
+                          .isEqualTo(sam);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The error message is:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-text hljs" data-lang="text">java.lang.AssertionError: should be TolkienCharacter [name=Frodo, age=33, race=HOBBIT]</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="lazy-error-message"><a class="anchor" href="#lazy-error-message"></a>Lazy error message overriding</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>If the error message is expensive to build, use the overloaded methods taking a <code>Supplier&lt;String&gt;</code> instead of a <code>String</code>, the message will only be built if the assertion fails.</p>
+</div>
+<div class="paragraph">
+<p>Example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">assertThat(player.isRookie()).overridingErrorMessage(() -&gt; "Expecting Player to be a rookie but was not.")
+                             .isTrue();
+
+assertThat(player.isRookie()).withFailMessage(() -&gt; "Expecting Player to be a rookie but was not.")
+                             .isTrue();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination" aria-label="Pagination">
+  <a class="pagination-link prev" href="../assertion-description/">
+    <span class="pagination-label">Previous</span>
+    <span class="pagination-title">Assertion description</span>
+  </a>
+  <a class="pagination-link next" href="../incorrect-usage/">
+    <span class="pagination-label">Next</span>
+    <span class="pagination-title">Avoiding incorrect usage</span>
+  </a>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/assertj.github.io" class="footer-logo">
+        <img src="../../../../_/img/logo.png" alt="" width="28" height="28">
+        <span>AssertJ</span>
+      </a>
+      <p>Fluent assertions for Java. Open source, released under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Modules</h4>
+      <a href="../../../3.27/">AssertJ Core</a>
+      <a href="../../../../assertj-db/3.0/">AssertJ DB</a>
+      <a href="../../../../assertj-guava/3.27/">AssertJ Guava</a>
+      <a href="../../../../assertj-joda-time/">AssertJ Joda Time</a>
+      <a href="../../../../assertj-swing/">AssertJ Swing</a>
+    </div>
+    <div class="footer-links">
+      <h4>Community</h4>
+      <a href="https://github.com/assertj">GitHub</a>
+      <a href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+      <a href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 AssertJ contributors</span>
+    <span>Built with <a href="https://antora.org">Antora</a> and an adapted version of its default UI (<a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL-2.0</a>)</span>
+  </div>
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script src="../../../../_/js/assertj-theme.js"></script>
+<script src="../../../../_/js/assertj-nav.js"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<link rel="stylesheet" href="../../../../pagefind/pagefind-component-ui.css">
+<style>
+/* Touch devices have no keyboard for the shortcut. Pagefind hides its other keyboard hints under the same condition. */
+@media (hover: none) { #search-field .pf-trigger-shortcut { display: none !important } }
+</style>
+<script id="pagefind-ui-script" src="../../../../pagefind/pagefind-component-ui.js" data-component="AssertJ Core" data-version="4.0.0-SNAPSHOT"></script>
+<script>
+;(function () {
+  var field = document.getElementById('search-field')
+  if (!field) return
+  // Pagefind defaults to /pagefind/ which is wrong if the site is not hosted at the root of the domain
+  var script = document.getElementById('pagefind-ui-script')
+  var bundlePath = new URL('.', script.src).pathname
+  field.innerHTML =
+    '<pagefind-config bundle-path="' + bundlePath + '"></pagefind-config>' +
+    '<pagefind-modal-trigger placeholder="Search" style="display: block"></pagefind-modal-trigger>' +
+    '<pagefind-modal>' +
+    '<pagefind-modal-header><pagefind-input></pagefind-input></pagefind-modal-header>' +
+    '<pagefind-modal-body>' +
+    // show-empty: otherwise selecting a value hides all other values of that filter, so no second one could be selected
+    '<pagefind-filter-pane show-empty style="display: block; margin-bottom: 8px"></pagefind-filter-pane>' +
+    '<pagefind-summary></pagefind-summary>' +
+    '<pagefind-results></pagefind-results>' +
+    '</pagefind-modal-body>' +
+    '<pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer>' +
+    '</pagefind-modal>'
+
+  var instance = window.PagefindComponents.getInstanceManager().getInstance()
+  var current = { Component: script.dataset.component, Version: script.dataset.version }
+
+  // Pagefind requires a page to match all selected values of a filter, but a page only has a single component
+  // and version, so selecting several would never match. The filter components only understand arrays, though.
+  // shortcut: wraps a private method of the Component UI, recheck when upgrading Pagefind
+  var search = instance.__search__
+  instance.__search__ = function (term, filters) {
+    var anyOf = Object.assign({}, filters)
+    Object.keys(current).forEach(function (name) {
+      if (Array.isArray(anyOf[name]) && anyOf[name].length > 1) anyOf[name] = { any: anyOf[name] }
+    })
+    return search.call(this, term, anyOf)
+  }
+
+  // Search the component version of the current page by default. That is only known to be possible once
+  // the index has loaded: a filter may be missing or lack the value, for example if the page is not indexed.
+  // Such a page, typically the home page, searches the latest version of every component instead.
+  var initialized
+  instance.on('filters', function (filters) {
+    if (initialized) return
+    initialized = true
+    var defaults = {}
+    Object.keys(current).forEach(function (name) {
+      if (current[name] && filters.total[name] && current[name] in filters.total[name]) defaults[name] = [current[name]]
+    })
+    if (!Object.keys(defaults).length && filters.total.Version && 'latest' in filters.total.Version) defaults.Version = ['latest']
+    // also repeats a search that was started while the index was still loading and so did not use the defaults
+    if (Object.keys(defaults).length) instance.triggerFilters(defaults)
+  })
+})()
+</script>
+  </body>
+</html>

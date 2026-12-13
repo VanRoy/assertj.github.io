@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Assertions :: AssertJ</title>
+    <link rel="prev" href="../navigation/">
+    <link rel="next" href="../../api/index.html">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="../../../../_/css/site.css">
+<script>
+;(function (theme) {
+  var root = document.documentElement
+  root.setAttribute('data-theme', theme)
+  if (theme === 'dark') {
+    root.classList.add('dark-theme')
+    root.setAttribute('data-pf-theme', 'dark')
+  } else if (theme === 'yellow') {
+    root.classList.add('yellow-theme')
+  }
+  try {
+    if (localStorage.getItem('sidebar') === 'collapsed') root.classList.add('nav-collapsed')
+  } catch (e) {}
+})((function () {
+  var theme
+  try { theme = localStorage.getItem('theme') } catch (e) {}
+  if (theme === 'light' || theme === 'dark' || theme === 'yellow') return theme
+  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'yellow'
+})())
+</script>
+
+<link rel="icon" type="image/png" href="../../../../_/img/favicon.png">
+
+<link rel="stylesheet" href="../../../../_/css/vendor/highlightjs/railscasts.min.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-theme.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-docs.css">
+<link rel="stylesheet" href="../../../../_/css/assertj-home.css">
+
+<meta name="theme-color" content="#e3c56e">
+<script>
+;(function (meta) {
+  var colors = { yellow: '#e3c56e', light: '#ffffff', dark: '#1b1f23' }
+  meta.content = colors[document.documentElement.getAttribute('data-theme')] || colors.yellow
+})(document.querySelector('meta[name="theme-color"]'))
+</script>
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item brand" href="/assertj.github.io" aria-label="AssertJ home">
+        <img class="brand-logo" src="../../../../_/img/logo.png" alt="" width="36" height="36">
+        <span class="brand-name">AssertJ</span>
+      </a>
+      <div class="navbar-item search hide-for-print">
+        <div id="search-field" class="field"></div>
+      </div>
+      <button class="navbar-burger" data-target="topbar-nav" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="/assertj.github.io#modules">Modules</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="../../../../assertj-core/3.27/">AssertJ Core</a>
+            <a class="navbar-item" href="../../../3.0/">AssertJ DB</a>
+            <a class="navbar-item" href="../../../../assertj-guava/3.27/">AssertJ Guava</a>
+            <a class="navbar-item" href="../../../../assertj-joda-time/">AssertJ Joda Time</a>
+            <a class="navbar-item" href="../../../../assertj-swing/">AssertJ Swing</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="https://github.com/assertj">Community</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+            <a class="navbar-item" href="https://github.com/assertj">GitHub</a>
+            <a class="navbar-item" href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+          </div>
+        </div>
+        <a class="navbar-item navbar-icon" href="https://github.com/assertj" title="AssertJ on GitHub" aria-label="AssertJ on GitHub">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path></svg>
+        </a>
+      </div>
+    </div>
+    <div class="theme-switcher" role="radiogroup" aria-label="Color theme">
+      <label class="theme-option" title="Yellow theme"><input type="radio" name="theme" value="yellow" autocomplete="off" aria-label="Yellow theme"><svg aria-hidden="true" focusable="false" class="drop" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.25c-.33 0-.64.16-.84.42C9.2 5.27 4.75 11.1 4.75 15.1 4.75 19.07 8 22.25 12 22.25s7.25-3.18 7.25-7.15c0-4-4.45-9.83-6.41-12.43a1.05 1.05 0 0 0-.84-.42zm-3.1 12.6c.41 0 .75.34.75.75 0 1.52 1.23 2.75 2.75 2.75a.75.75 0 0 1 0 1.5 4.25 4.25 0 0 1-4.25-4.25c0-.41.34-.75.75-.75z"/></svg></label>
+      <label class="theme-option" title="Light theme"><input type="radio" name="theme" value="light" autocomplete="off" aria-label="Light theme"><svg aria-hidden="true" focusable="false" class="sun" viewBox="0 0 512 512"><path fill="currentColor" d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"></path></svg></label>
+      <label class="theme-option" title="Dark theme"><input type="radio" name="theme" value="dark" autocomplete="off" aria-label="Dark theme"><svg aria-hidden="true" focusable="false" class="moon" viewBox="0 0 384 512"><path fill="currentColor" d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"></path></svg></label>
+    </div>
+  </nav>
+</header>
+<script>
+;(function () {
+  var theme = document.documentElement.getAttribute('data-theme') || 'yellow'
+  var input = document.querySelector('.theme-switcher input[value="' + theme + '"]')
+  if (input) input.checked = true
+})()
+</script>
+<div class="body">
+<div class="nav-container is-collapsible" data-component="assertj-db" data-version="3.0.3">
+  <aside class="nav">
+    <div class="panels">
+      <button type="button" class="nav-rail-toggle" aria-label="Show navigation" title="Show navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="../../">AssertJ DB</a>
+      <span class="version">3.0.3-SNAPSHOT</span>
+    </h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../">Overview</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../quickstart/">Quick start</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../../concepts/">Concepts</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/connection/">Connection</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/elements/">Elements</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/types/">Type</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/navigation/">Navigation</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/datetime/">Date Time</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/description/">Description</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/letter-case/">Letter Case</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../../concepts/output/">Output</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <button class="nav-item-toggle"></button>
+    <a class="nav-link" href="../">Features highlight</a>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../navigation/">Navigation</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="2">
+    <a class="nav-link" href="./">Assertions</a>
+  </li>
+</ul>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="https://github.com/assertj/assertj-db/releases">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="../../api/index.html">Javadoc</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+      <div class="nav-collapse">
+        <button type="button" class="nav-collapse-toggle" aria-label="Collapse navigation" title="Collapse navigation" aria-expanded="true"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="M9.75 4 5.75 8l4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="../../../../" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="../../">AssertJ DB</a></li>
+    <li><a href="../">Features highlight</a></li>
+    <li><a href="./">Assertions</a></li>
+  </ul>
+</nav>
+<div class="page-versions">
+  <button class="version-menu-toggle" title="Show other versions of page">3.0.3-SNAPSHOT</button>
+  <div class="version-menu">
+    <a class="version is-current" href="./">3.0.3-SNAPSHOT</a>
+    <a class="version" href="../../../3.0/features/assertions/">3.0.2</a>
+  </div>
+</div>
+<div class="edit-this-page"><a href="https://github.com/assertj/assertj-db/edit/main/src/docs/antora/modules/ROOT/pages/features/assertions.adoc">Edit this Page</a></div>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Assertions</h1>
+<div class="version-banner">
+<strong>
+        This version is still in development and not considered stable yet.
+</strong><br/>
+For the latest stable release, please see <a href="../../../3.0/features/assertions/">AssertJ DB 3.0.2</a>!
+</div>
+<div class="sect1">
+<h2 id="onchangetype"><a class="anchor" href="#onchangetype"></a>On the type of change</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnChangeType.html" class="xref attachment">AssertOnChangeType</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify the type of a change (the concept of change of type is described <a href="../../concepts/types/#changetype" class="xref page">here</a>).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the first change is a change of creation
+assertThat(changes).change().isOfType(ChangeType.CREATION);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>There are specific assertion methods for each type of change. For example, the assertion below is equivalent to the one above</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">assertThat(changes).change().isCreation();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oncolumnequality"><a class="anchor" href="#oncolumnequality"></a>On the equality with the values of a column</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnColumnEquality.html" class="xref attachment">AssertOnColumnEquality</a>
+and the <a href="../../api/org/assertj/db/api/assertions/AssertOnColumnOfChangeEquality.html" class="xref attachment">AssertOnColumnOfChangeEquality</a> interfaces.</p>
+</div>
+<div class="paragraph">
+<p>These assertion allow to verify the values of a column (the column of a table, of a request or of a change).</p>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-boolean"><a class="anchor" href="#oncolumnequality-boolean"></a>With Boolean</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the column "live" of the request
+// was equal to true, to false and after to true
+assertThat(request).column("live").hasValues(true, false, true);
+// Verify that the value of the first column of the first change
+// was false at start point and is true at end point
+assertThat(changes).change().column().hasValues(false, true);
+// Verify that the value of the third column of the first change
+// is not modified and is true
+assertThat(changes).change().column(2).hasValues(true);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-bytes"><a class="anchor" href="#oncolumnequality-bytes"></a>With Bytes</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Get bytes from a file and from a resource in the classpath
+byte[] bytesFromFile = Assertions.bytesContentOf(file);
+byte[] bytesFromClassPath = Assertions.bytesContentFromClassPathOf(resource);
+// Verify that the values of the second column of the request
+// was equal to the bytes from the file, to null and to bytes from the resource
+assertThat(request).column(1).hasValues(bytesFromFile, null, bytesFromClassPath);
+// Verify that the value of the first column of the first change
+// was equal to bytes from the file at start point and to bytes from the resource at end point
+assertThat(changes).change().column().hasValues(bytesFromFile, bytesFromClassPath);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-number"><a class="anchor" href="#oncolumnequality-number"></a>With Number</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the first column of the table
+// was equal to 5.9, 4 and 15000
+assertThat(table).column().hasValues(5.9, 4, new BigInteger("15000"));
+// Verify that the value of the first column of the first change
+// is not modified and is equal to 5
+assertThat(changes).change().column().hasValues(5);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-date"><a class="anchor" href="#oncolumnequality-date"></a>With Date</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the first column of the table
+// was equal to December 23rd 2007 and May 19th 1975
+assertThat(table).column()
+            .hasValues(LocalDate.of(2007, 12, 23),
+                       LocalDate.of(1975, 5, 19));
+// Verify that the value of the first column of the first change
+// was equal December 23rd 2007 at start point
+// and is equal to May 19th 1975 at end point
+assertThat(changes).change().column()
+            .hasValues(LocalDate.parse("2007-12-23"),
+                       LocalDate.parse("1975-05-19"));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-time"><a class="anchor" href="#oncolumnequality-time"></a>With Time</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the first column of the table
+// was equal to 09:01am and 05:30:50pm
+assertThat(table).column()
+            .hasValues(LocalTime.of(9, 1),
+                       LocalTime.of(17, 30, 50));
+// Verify that the value of the first column of the first change
+// was equal to 09:01am at start point
+// and is equal to 05:30:50pm at end point
+assertThat(changes).change().column()
+            .hasValues(LocalTime.parse("09:01"),
+                       LocalTime.parse("17:30:50"));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-datetime"><a class="anchor" href="#oncolumnequality-datetime"></a>With Date/Time</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the first column of the table
+// was equal to December 23rd 2007 09:01am and May 19th 1975
+assertThat(table).column()
+            .hasValues(LocalDateTime.of(LocalDate.of(2007, 12, 23),
+                                        LocalTime.parse("09:01")),
+                       LocalDateTime.of(LocalDate.of(1975, 5, 19),
+                                        LocalTime.MIDNIGHT));
+// Verify that the value of the first column of the first change
+// was equal December 23rd 2007 09:01am at start point
+// and is equal to May 19th 1975 at end point
+assertThat(changes).change().column()
+            .hasValues(LocalDateTime.parse("2007-12-23T09:01"),
+                       LocalDateTime.parse("1975-05-19T00:00"));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-string"><a class="anchor" href="#oncolumnequality-string"></a>With String</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that values are equal to texts
+assertThat(table).column("name")
+            .hasValues("Hewson",
+                       "Evans",
+                       "Clayton",
+                       "Mullen");
+// Verify that the value of the column "size" of the first change of modification
+// is not modified and is equal to 1.75 by parsing
+assertThat(changes).changeOfModification().column("size")
+            .hasValues("1.75");
+// Verify that values are equal to dates, times or dates/times by parsing
+assertThat(table).column()
+            .hasValues("2007-12-23T09:01"),
+                       "1975-05-19");</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-uuid"><a class="anchor" href="#oncolumnequality-uuid"></a>With UUID</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the first column of the table
+// was equal to 30B443AE-C0C9-4790-9BEC-CE1380808435, 0E2A1269-EFF0-4233-B87B-B53E8B6F164D
+// and 2B0D1BDD-909E-4362-BA10-C930BA82718D
+assertThat(table).column().hasValues(UUID.fromString("30B443AE-C0C9-4790-9BEC-CE1380808435"),
+                                     UUID.fromString("0E2A1269-EFF0-4233-B87B-B53E8B6F164D"),
+                                     UUID.fromString("2B0D1BDD-909E-4362-BA10-C930BA82718D"));
+// Verify that the value of the first column of the first change
+// is not modified and is equal to 399FFFCA-7874-4225-9903-E227C4E9DCC1
+assertThat(changes).change()
+                   .column().hasValues(UUID.fromString("399FFFCA-7874-4225-9903-E227C4E9DCC1"));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="oncolumnequality-character"><a class="anchor" href="#oncolumnequality-character"></a>With Character</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the first column of the table
+// was equal to 'T', 'e', 's' and 't'
+assertThat(table).column().hasValues('T', 'e', 's', 't');
+// Verify that the value of the first column of the first change
+// is not modified and is equal to 'T'
+assertThat(changes).change().column().hasValues('T');</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oncolumnname"><a class="anchor" href="#oncolumnname"></a>On the name of a column</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This assertion is described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnColumnName.html" class="xref attachment">AssertOnColumnName</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>This assertion allows to verify the name of a column (the column of a table, of a request or of a change).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the fifth column of the table is called "firstname"
+assertThat(table).column(4).hasColumnName("firstname");
+// Verify that the third value of the second row of the request is in a column called "name"
+assertThat(request).row(1).value(2).hasColumnName("name");
+// Verify that the first column of the first change is called "id"
+assertThat(changes).change().column().hasColumnName("id");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oncolumnnullity"><a class="anchor" href="#oncolumnnullity"></a>On the nullity of the values of a column</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnColumnNullity.html" class="xref attachment">AssertOnColumnNullity</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertion allows to verify the nullity of the values of a column (the column of a table or of a request).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the fifth column of the table has only null values
+assertThat(table).column(4).hasOnlyNullValues();
+// Verify that the column "name" has only not null values
+assertThat(request).column("name").hasOnlyNotNullValues();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onrownullity"><a class="anchor" href="#onrownullity"></a>On the nullity of the values of a row</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnRowNullity.html" class="xref attachment">AssertOnRowNullity</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertion allows to verify the nullity of the values of a row (the row of a table or of a request).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the fifth row of the table has only not null values
+assertThat(table).row(4).hasOnlyNotNullValues();
+// Verify that the first column has only not null values
+assertThat(request).row().hasOnlyNotNullValues();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oncolumntype"><a class="anchor" href="#oncolumntype"></a>On the type of column</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnColumnType.html" class="xref attachment">AssertOnColumnType</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify the type of the values of a column (a column from a table, from a request or from a change).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the column called "firstname"
+// of the table are a text (null values are considered as wrong)
+assertThat(table).column("firstname").isOfType(ValueType.TEXT, false);
+// The same verification (with the specific method)
+// on the third column of the request
+assertThat(request).column(2).isText(false);
+// Now the same verification again but with a lenience with null values
+// (the null values are not considered as wrong)
+assertThat(request).column(2).isText(true);
+// Verify that the values of the first column
+// of the first change is either a date or a number
+assertThat(changes).change().column()
+    .isOfAnyOfTypes(ValueType.DATE, ValueType.NUMBER);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oncolumnclass"><a class="anchor" href="#oncolumnclass"></a>On the class of column</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This assertion is described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnColumnClass.html" class="xref attachment">AssertOnColumnClass</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>This assertion allows to verify the class of the values of a column (a column from a table, from a request or from a change).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values of the column called "firstname"
+// of the table are a String (null values are considered as wrong)
+assertThat(table).column("firstname").isOfClass(String.class, false);
+// Verify that the values of the first column
+// of the first change is a Locale (null values are considered as right)
+assertThat(changes).change().column().isOfClass(Locale.class, true);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="oncolumncontent"><a class="anchor" href="#oncolumncontent"></a>On the content of column</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnColumnContent.html" class="xref attachment">AssertOnColumnContent</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify the content of a column (a column from a table or from a request).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the content of the column called "name"
+assertThat(table).column("name").containsValues("Hewson",
+                                                "Evans",
+                                                "Clayton",
+                                                "Mullen");
+// This second assertion is equivalent because the order of the values is not important
+assertThat(table).column("name").containsValues("Evans",
+                                                "Clayton",
+                                                "Hewson",
+                                                "Mullen");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="ondatatype"><a class="anchor" href="#ondatatype"></a>On the type of data</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnDataType.html" class="xref attachment">AssertOnDataType</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify the type of the date on which is a change.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the change is on a table
+assertThat(changes).change().isOnDataType(DataType.TABLE);
+// The same verification (with the specific method)
+assertThat(changes).change().isOnTable();
+// Verify that the change is on the "members" table
+assertThat(changes).change().isOnTable("members");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onmodifiedcolumns"><a class="anchor" href="#onmodifiedcolumns"></a>On the modified columns in a change</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnModifiedColumn.html" class="xref attachment">AssertOnModifiedColumn</a>
+and the <a href="../../api/org/assertj/db/api/assertions/AssertOnModifiedColumns.html" class="xref attachment">AssertOnModifiedColumns</a> interfaces.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify if a column of a change have been modified between the start point and the end point (see the <a href="../../concepts/elements/#changes" class="xref page">concept of changes</a>).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that first column of the change is not modified
+// and the second column is modified
+assertThat(changes).change().column().isNotModified().column().isModified();
+// Verify that there are 2 modified columns in the change
+assertThat(changes).change().hasNumberOfModifiedColumns(2);
+// Verify that the modified column in change are at index 1 and 2
+assertThat(changes).change().hasModifiedColumns(1, 2);
+// Verify that the modified column in change are "name" and "firstname"
+assertThat(changes).change().hasModifiedColumns("name", "firstname");</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>There are also assertions which allow to compare the number of modified columns between the start point and the end point.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the number of modified columns in the first change is more than 5
+assertThat(changes).change().hasNumberOfModifiedColumnsGreaterThan(5);
+// Verify that the number of modified columns in the first change is at least 5
+assertThat(changes).change().hasNumberOfModifiedColumnsGreaterThanOrEqualTo(5);
+// Verify that the number of modified columns in the first change is less than 6
+assertThat(changes).change().hasNumberOfModifiedColumnsLessThan(6);
+// Verify that the number of modified columns in the first change is at most 6
+assertThat(changes).change().hasNumberOfModifiedColumnsLessThanOrEqualTo(6);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onnumberchanges"><a class="anchor" href="#onnumberchanges"></a>On the number of changes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This assertion is described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnNumberOfChanges.html" class="xref attachment">AssertOnNumberOfChanges</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>This assertion allows to verify the number of changes.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that there are 4 changes
+assertThat(changes).hasNumberOfChanges(4);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>There are also assertions which allow to compare the number of changes between the start point and the end point.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the number of changes is more than 5
+assertThat(changes).hasNumberOfChangesGreaterThan(5);
+// Verify that the number of changes is at least 5
+assertThat(changes).hasNumberOfChangesGreaterThanOrEqualTo(5);
+// Verify that the number of changes is less than 6
+assertThat(changes).hasNumberOfChangesLessThan(6);
+// Verify that the number of changes is at most 6
+assertThat(changes).hasNumberOfChangesLessThanOrEqualTo(6);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onnumbercolumns"><a class="anchor" href="#onnumbercolumns"></a>On the number of columns</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This assertion is described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnNumberOfColumns.html" class="xref attachment">AssertOnNumberOfColumns</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>This assertion allows to verify the number of columns (columns from a table, from a request or from a change).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that there are 6 columns in the table
+assertThat(table).hasNumberOfColumns(6);
+// Verify that there are 4 columns in the change
+assertThat(changes).change().hasNumberOfColumns(4);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>There are also assertions which allow to compare the number of columns.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the number of columns is more than 5
+assertThat(table).hasNumberOfColumnsGreaterThan(5);
+// Verify that the number of columns is at least 5
+assertThat(request).hasNumberOfColumnsGreaterThanOrEqualTo(5);
+// Verify that the number of columns is less than 6
+assertThat(changes).hasNumberOfColumnsLessThan(6);
+// Verify that the number of columns is at most 6
+assertThat(changes).hasNumberOfColumnsLessThanOrEqualTo(6);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onnumberrows"><a class="anchor" href="#onnumberrows"></a>On the number of rows</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This assertion is described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnNumberOfRows.html" class="xref attachment">AssertOnNumberOfRows</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>This assertion allows to verify the number of rows (rows from a table or from a request).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that there are 7 rows in the table
+assertThat(table).hasNumberOfRows(7);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>There are also assertions which allow to compare the number of rows.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the number of rows is more than 5
+assertThat(table).hasNumberOfRowsGreaterThan(5);
+// Verify that the number of rows is at least 5
+assertThat(request).hasNumberOfRowsGreaterThanOrEqualTo(5);
+// Verify that the number of rows is less than 6
+assertThat(changes).hasNumberOfRowsLessThan(6);
+// Verify that the number of rows is at most 6
+assertThat(changes).hasNumberOfRowsLessThanOrEqualTo(6);</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>There is also an assertion which allows to verify if rows are empty (equivalent to <code>hasNumberOfRows(0)</code>).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the table are empty
+assertThat(table).isEmpty();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onprimarykeys"><a class="anchor" href="#onprimarykeys"></a>On the primary keys</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnPrimaryKey.html" class="xref attachment">AssertOnPrimaryKey</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify the names and the values of the columns which compose the primary keys of the rows from a change.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the columns of the primary keys are "id" and "name"
+assertThat(changes).change().hasPksNames("id", "name");
+// Verify that the values of the primary keys are 1 and "HEWSON"
+assertThat(changes).change().hasPksValues(1, "HEWSON");</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onrowequality"><a class="anchor" href="#onrowequality"></a>On the equality with the values of a row</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This assertion is described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnRowEquality.html" class="xref attachment">AssertOnRowEquality</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>This assertion allow to verify the values of a row (the row of a table, of a request or of a change).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify the values of the row at index 1
+assertThat(table).row(1)
+                 .hasValues(2,
+                            "Evans",
+                            "David Howell",
+                            "The Edge",
+                            DateValue.of(1961, 8, 8),
+                            1.77);
+// Verify the values of the row at end point
+assertThat(changes).change().rowAtEndPoint()
+                            .hasValues(5,
+                                       "McGuiness",
+                                       "Paul",
+                                       null,
+                                       "1951-06-17",
+                                       null);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onrowexistence"><a class="anchor" href="#onrowexistence"></a>On the existence of a row in a change</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnRowOfChangeExistence.html" class="xref attachment">AssertOnRowOfChangeExistence</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify that the row at start point or at end point of a change exists or not (for a creation, the row do not exist at start point and for a deletion it is the contrary : the row do not exist at end point).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that row at start point exists
+assertThat(changes).change().rowAtStartPoint().exists();
+// Verify that the row at end point do not exist
+assertThat(changes).change().rowAtEndPoint().doesNotExist();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onvaluechronology"><a class="anchor" href="#onvaluechronology"></a>On the chronology of a value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnValueChronology.html" class="xref attachment">AssertOnValueChronology</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to compare a value (the value of a table, of a request or of a change) to a date, a time or a date/time.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Compare the value with a date
+assertThat(table).row(1).value("birthdate")
+                        .isAfter(DateValue.of(1950, 8, 8));
+// Verify the value is between two dates/times
+assertThat(changes).change().column("release").valueAtEndPoint()
+                            .isAfterOrEqualTo(DateTimeValue.parse("2014-09-08T23:30"))
+                            .isBeforeOrEqualTo(DateTimeValue.parse("2014-09-09T05:30"));</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onvaluecomparison"><a class="anchor" href="#onvaluecomparison"></a>On the comparison with a value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnValueComparison.html" class="xref attachment">AssertOnValueComparison</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to compare a value (the value of a table, of a request or of a change) to a number.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Compare the value with a number
+assertThat(table).row(1).value("size")
+                        .isGreaterThan(1.5);
+// Verify the value is between two numbers
+assertThat(changes).change().column("size").valueAtEndPoint()
+                            .isGreaterThanOrEqualTo(1.7)
+                            .isLessThanOrEqualTo(1.8);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onvaluecloseness"><a class="anchor" href="#onvaluecloseness"></a>On the closeness of a value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnValueCloseness.html" class="xref attachment">AssertOnValueCloseness</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify if a value (the value of a table, of a request or of a change) is close to another.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify if the value is close to 2 with a tolerance of 0.5
+// So the values between 1.5 and 2.5 are right
+assertThat(table).row(1).value("size")
+                        .isCloseTo(2, 0.5);
+// Verify the value is close to 05-10-1960 with a tolerance of two days
+assertThat(changes).change().column("birth").valueAtEndPoint()
+                            .isCloseTo(DateValue(1960, 5, 10),
+                                       DateValue(0, 0, 2));</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onvaluequality"><a class="anchor" href="#onvaluequality"></a>On the equality with a value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnValueEquality.html" class="xref attachment">AssertOnValueEquality</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertion allow to verify that a value (the value of a table, of a request or of a change) is equal to another value (in parameter).</p>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-boolean"><a class="anchor" href="#onvaluequality-boolean"></a>With Boolean</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the value is equal to true
+assertThat(table).row(3).value("live").isEqualTo(true);
+// Do the same thing with the specific method
+assertThat(table).row(3).value("live").isTrue();</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-bytes"><a class="anchor" href="#onvaluequality-bytes"></a>With Bytes</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Get bytes from a file
+byte[] bytesFromFile = Assertions.bytesContentOf(file);
+// Verify that the value at end point of the first column of the first change
+// is equal to bytes from the file
+assertThat(changes).change().column().valueAtStartPoint().isEqualTo(bytesFromFile);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-number"><a class="anchor" href="#onvaluequality-number"></a>With Number</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the first value is equal to 1.77,
+// the second is equal to 50 and the last is equal to zero
+assertThat(request).column("size").value().isEqualTo(1.77)
+                                  .value().isEqualTo(50)
+                                  .value().isEqualTo(0).isZero();</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-date"><a class="anchor" href="#onvaluequality-date"></a>With Date</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that values are equal to dates
+assertThat(changes).changeOfCreation()
+                       .rowAtEndPoint()
+                           .value("birthdate")
+                               .isEqualTo(LocalDate.of(1951, 6, 17))
+                   .changeOfModification()
+                       .column("birthdate")
+                           .isEqualTo()
+                               .isNotEqualTo(LocalDate.parse("1960-05-10"))
+                           .valueAtEndPoint()
+                               .isEqualTo(LocalDate.of(1960, 5, 10));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-time"><a class="anchor" href="#onvaluequality-time"></a>With Time</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the value is equal to a time
+assertThat(table).row().value("duration").isEqualTo(LocalTime.of(9, 1));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-datetime"><a class="anchor" href="#onvaluequality-datetime"></a>With Date/Time</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the value is equal to a date/time
+assertThat(request).column().value()
+                   .isEqualTo(LocalDateTime.of(2007, 12, 23,9, 1, 0))
+                   .isEqualTo(LocalDateTime.parse("2007-12-23T09:01"));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-string"><a class="anchor" href="#onvaluequality-string"></a>With String</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values are equal to numbers, texts and dates
+assertThat(table).row().value().isEqualTo("1")
+                       .value().isEqualTo("Hewson")
+                       .value().isEqualTo("Paul David")
+                       .value().isEqualTo("Bono")
+                       .value().isEqualTo("1960-05-10")
+                       .value().isEqualTo("1.75");</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-uuid"><a class="anchor" href="#onvaluequality-uuid"></a>With UUID</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values are equal to UUID
+assertThat(table).column().value().isEqualTo(UUID.fromString("30B443AE-C0C9-4790-9BEC-CE1380808435"))
+                          .value().isEqualTo(UUID.fromString("0E2A1269-EFF0-4233-B87B-B53E8B6F164D"))
+                          .value().isEqualTo(UUID.fromString("2B0D1BDD-909E-4362-BA10-C930BA82718D"));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluequality-character"><a class="anchor" href="#onvaluequality-character"></a>With Character</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values are equal to Character
+assertThat(table).column().value().isEqualTo('T')
+                          .value().isEqualTo('e')
+                          .value().isEqualTo('s')
+                          .value().isEqualTo('t');</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onvaluenonquality"><a class="anchor" href="#onvaluenonquality"></a>On the non equality with a value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnValueInequality.html" class="xref attachment">AssertOnValueInequality</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertion allow to verify that a value (the value of a table, of a request or of a change) is not equal to another value (in parameter).</p>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-boolean"><a class="anchor" href="#onvaluenonquality-boolean"></a>With Boolean</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values (values "live" in the row at index 3 and index 5)
+// are not equal to false
+assertThat(table).row(3).value("live").isNotEqualTo(false)
+                 .row(5).value("live").isNotEqualTo(false);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-bytes"><a class="anchor" href="#onvaluenonquality-bytes"></a>With Bytes</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Get bytes from a resource in the classpath
+byte[] bytesFromClassPath = Assertions.bytesContentFromClassPathOf(resource);
+// Verify that the value at end point of the first column of the first change
+// is not equal to bytes from the resource
+assertThat(changes).change().column().valueAtStartPoint().isNotEqualTo(bytesFromClassPath);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-number"><a class="anchor" href="#onvaluenonquality-number"></a>With Number</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the first value is not equal to 1.78,
+// the second is not equal to 55 and the last is not equal to 15
+assertThat(request).column("size").value().isNotEqualTo(1.78)
+                                  .value().isNotEqualTo(55)
+                                  .value().isNotEqualTo(15);</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-date"><a class="anchor" href="#onvaluenonquality-date"></a>With Date</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that values are not equal to dates
+assertThat(changes).changeOfCreation()
+                       .rowAtEndPoint()
+                           .value("birthdate")
+                               .isNotEqualTo(LocalDate.of(1951, 6, 17))
+                   .changeOfModification()
+                       .column("birthdate")
+                           .valueAtStartPoint()
+                               .isNotEqualTo(LocalDate.parse("1960-05-10"))
+                           .valueAtEndPoint()
+                               .isNotEqualTo(LocalDate.of(1960, 5, 10));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-time"><a class="anchor" href="#onvaluenonquality-time"></a>With Time</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the value is equal to a time
+assertThat(table).row().value("duration").isNotEqualTo(LocalTime.of(9, 1));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-datetime"><a class="anchor" href="#onvaluenonquality-datetime"></a>With Date/Time</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the value is not equal to a date/time
+assertThat(request).column().value()
+                   .isNotEqualTo(LocalDateTime.of(2015, 5, 26,22, 46)))
+                   .isNotEqualTo(LocalDateTime.parse("2015-05-26T22:46"));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-string"><a class="anchor" href="#onvaluenonquality-string"></a>With String</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values are not equal to numbers, texts and dates
+assertThat(table).row().value().isNotEqualTo("5")
+                       .value().isNotEqualTo("McGuiness")
+                       .value().isNotEqualTo("Paul")
+                       .value("birthdate").isNotEqualTo("1951-06-17");</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-uuid"><a class="anchor" href="#onvaluenonquality-uuid"></a>With UUID</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values are not equal to UUID
+assertThat(table).column()
+                 .value().isNotEqualTo(UUID.fromString("30B443AE-C0C9-4790-9BEC-CE1380808435"))
+                 .value().isNotEqualTo(UUID.fromString("0E2A1269-EFF0-4233-B87B-B53E8B6F164D"))
+                 .value().isNotEqualTo(UUID.fromString("2B0D1BDD-909E-4362-BA10-C930BA82718D"));</code></pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="onvaluenonquality-character"><a class="anchor" href="#onvaluenonquality-character"></a>With Character</h3>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the values are not equal to Character
+assertThat(table).column()
+                 .value().isNotEqualTo('T')
+                 .value().isNotEqualTo('e')
+                 .value().isNotEqualTo('s')
+                 .value().isNotEqualTo('t');</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onvaluenullity"><a class="anchor" href="#onvaluenullity"></a>On the nullity of a value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnValueNullity.html" class="xref attachment">AssertOnValueNullity</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>These assertions allow to verify if a value (the value of a table, of a request or of a change) is null or not.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the value at index 1 is null and the next value is not null
+assertThat(table).column().value(1).isNull()
+                          .value().isNotNull();
+// Verify the value is not null
+assertThat(changes).change().rowAtStartPoint().value("live")
+                            .isNotNull();</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onvaluetype"><a class="anchor" href="#onvaluetype"></a>On the type of a value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>These assertions are described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnValueType.html" class="xref attachment">AssertOnValueType</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>This assertion allows to verify the type of a value (a value from a table, from a request or from changes).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the value of the column called "firstname"
+// of the fifth row of the table is a text
+assertThat(table).row(4).value("firstname").isOfType(ValueType.TEXT);
+// The same verification (with the specific method)
+// on the third value of the second row of the request
+assertThat(request).row(1).value(2).isText();
+// Verify that the value at start point of the first column
+// of the first change is either a date or a number
+assertThat(changes).change().column().valueAtStartPoint()
+    .isOfAnyOfTypes(ValueType.DATE, ValueType.NUMBER);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="onvalueclass"><a class="anchor" href="#onvalueclass"></a>On the class of a value</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>This assertion is described in the <a href="../../api/org/assertj/db/api/assertions/AssertOnValueClass.html" class="xref attachment">AssertOnValueClass</a> interface.</p>
+</div>
+<div class="paragraph">
+<p>This assertion allows to verify the class of a value (a value from a table, from a request or from changes).</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlightjs highlight"><code class="language-java hljs" data-lang="java">// Verify that the value of the column called "firstname"
+// of the fifth row of the table is a String
+assertThat(table).row(4).value("firstname").isOfClass(String.class);
+// Verify that the value at start point of the first column
+// of the first change is a Locale
+assertThat(changes).change().column().valueAtStartPoint()
+    .isOfClass(Locale.class);</code></pre>
+</div>
+</div>
+</div>
+</div>
+<nav class="pagination" aria-label="Pagination">
+  <a class="pagination-link prev" href="../navigation/">
+    <span class="pagination-label">Previous</span>
+    <span class="pagination-title">Navigation</span>
+  </a>
+  <a class="pagination-link next" href="../../api/index.html">
+    <span class="pagination-label">Next</span>
+    <span class="pagination-title">Javadoc</span>
+  </a>
+</nav>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="/assertj.github.io" class="footer-logo">
+        <img src="../../../../_/img/logo.png" alt="" width="28" height="28">
+        <span>AssertJ</span>
+      </a>
+      <p>Fluent assertions for Java. Open source, released under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Modules</h4>
+      <a href="../../../../assertj-core/3.27/">AssertJ Core</a>
+      <a href="../../../3.0/">AssertJ DB</a>
+      <a href="../../../../assertj-guava/3.27/">AssertJ Guava</a>
+      <a href="../../../../assertj-joda-time/">AssertJ Joda Time</a>
+      <a href="../../../../assertj-swing/">AssertJ Swing</a>
+    </div>
+    <div class="footer-links">
+      <h4>Community</h4>
+      <a href="https://github.com/assertj">GitHub</a>
+      <a href="https://stackoverflow.com/questions/tagged/assertj">Stack Overflow</a>
+      <a href="https://bsky.app/profile/assertj.github.io">Bluesky</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; 2026 AssertJ contributors</span>
+    <span>Built with <a href="https://antora.org">Antora</a> and an adapted version of its default UI (<a href="https://www.mozilla.org/en-US/MPL/2.0/">MPL-2.0</a>)</span>
+  </div>
+</footer>
+<script id="site-script" src="../../../../_/js/site.js" data-ui-root-path="../../../../_"></script>
+<script src="../../../../_/js/assertj-theme.js"></script>
+<script src="../../../../_/js/assertj-nav.js"></script>
+<script async src="../../../../_/js/vendor/highlight.js"></script>
+<link rel="stylesheet" href="../../../../pagefind/pagefind-component-ui.css">
+<style>
+/* Touch devices have no keyboard for the shortcut. Pagefind hides its other keyboard hints under the same condition. */
+@media (hover: none) { #search-field .pf-trigger-shortcut { display: none !important } }
+</style>
+<script id="pagefind-ui-script" src="../../../../pagefind/pagefind-component-ui.js" data-component="AssertJ DB" data-version="3.0.3-SNAPSHOT"></script>
+<script>
+;(function () {
+  var field = document.getElementById('search-field')
+  if (!field) return
+  // Pagefind defaults to /pagefind/ which is wrong if the site is not hosted at the root of the domain
+  var script = document.getElementById('pagefind-ui-script')
+  var bundlePath = new URL('.', script.src).pathname
+  field.innerHTML =
+    '<pagefind-config bundle-path="' + bundlePath + '"></pagefind-config>' +
+    '<pagefind-modal-trigger placeholder="Search" style="display: block"></pagefind-modal-trigger>' +
+    '<pagefind-modal>' +
+    '<pagefind-modal-header><pagefind-input></pagefind-input></pagefind-modal-header>' +
+    '<pagefind-modal-body>' +
+    // show-empty: otherwise selecting a value hides all other values of that filter, so no second one could be selected
+    '<pagefind-filter-pane show-empty style="display: block; margin-bottom: 8px"></pagefind-filter-pane>' +
+    '<pagefind-summary></pagefind-summary>' +
+    '<pagefind-results></pagefind-results>' +
+    '</pagefind-modal-body>' +
+    '<pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer>' +
+    '</pagefind-modal>'
+
+  var instance = window.PagefindComponents.getInstanceManager().getInstance()
+  var current = { Component: script.dataset.component, Version: script.dataset.version }
+
+  // Pagefind requires a page to match all selected values of a filter, but a page only has a single component
+  // and version, so selecting several would never match. The filter components only understand arrays, though.
+  // shortcut: wraps a private method of the Component UI, recheck when upgrading Pagefind
+  var search = instance.__search__
+  instance.__search__ = function (term, filters) {
+    var anyOf = Object.assign({}, filters)
+    Object.keys(current).forEach(function (name) {
+      if (Array.isArray(anyOf[name]) && anyOf[name].length > 1) anyOf[name] = { any: anyOf[name] }
+    })
+    return search.call(this, term, anyOf)
+  }
+
+  // Search the component version of the current page by default. That is only known to be possible once
+  // the index has loaded: a filter may be missing or lack the value, for example if the page is not indexed.
+  // Such a page, typically the home page, searches the latest version of every component instead.
+  var initialized
+  instance.on('filters', function (filters) {
+    if (initialized) return
+    initialized = true
+    var defaults = {}
+    Object.keys(current).forEach(function (name) {
+      if (current[name] && filters.total[name] && current[name] in filters.total[name]) defaults[name] = [current[name]]
+    })
+    if (!Object.keys(defaults).length && filters.total.Version && 'latest' in filters.total.Version) defaults.Version = ['latest']
+    // also repeats a search that was started while the index was still loading and so did not use the defaults
+    if (Object.keys(defaults).length) instance.triggerFilters(defaults)
+  })
+})()
+</script>
+  </body>
+</html>

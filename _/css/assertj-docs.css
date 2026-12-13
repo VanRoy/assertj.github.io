@@ -1,0 +1,823 @@
+/*
+ * Documentation pages: restyle of the Antora default UI layout (sidebar, toolbar, article, TOC)
+ * with the AssertJ palette. The default UI CSS has no custom properties, so the dark theme
+ * overrides its colors explicitly.
+ */
+
+:root {
+  --aj-nav-background: #fafaf8;
+  --aj-nav-link-color: #3f4650;
+  --aj-nav-hover-background: rgba(22, 24, 27, 0.05);
+  --aj-doc-text: #24292f;
+  --aj-code-inline-background: #f3f1ea;
+  --aj-code-inline-color: #3f2f00;
+  --aj-toolbar-background: var(--aj-navbar-background);
+}
+
+html.dark-theme {
+  --aj-nav-background: #181b1e;
+  --aj-nav-link-color: #b4b9c0;
+  --aj-nav-hover-background: rgba(255, 255, 255, 0.06);
+  --aj-doc-text: #bbbcbe;
+  --aj-code-inline-background: #2a2e33;
+  --aj-code-inline-color: #f0d68c;
+}
+
+html.yellow-theme {
+  --aj-nav-background: #faf1d6;
+  --aj-nav-link-color: #4a3f27;
+  --aj-nav-hover-background: rgba(92, 67, 0, 0.07);
+  --aj-doc-text: #2b2414;
+  --aj-code-inline-background: #f4e6b6;
+  --aj-code-inline-color: #3f2f00;
+  --aj-toolbar-background: rgba(253, 248, 233, 0.9);
+}
+
+/* ------------------------------------------------------------------ */
+/* Fixed header offset: the AssertJ header is taller than the default */
+/* ------------------------------------------------------------------ */
+
+.nav-container {
+  top: var(--aj-navbar-height);
+}
+
+.toolbar {
+  top: var(--aj-navbar-height);
+}
+
+.toc.sidebar .toc-menu {
+  top: calc(var(--aj-navbar-height) + 2.5rem);
+}
+
+.toc.sidebar .toc-menu ul {
+  max-height: calc(100vh - var(--aj-navbar-height) - 5rem);
+}
+
+@media screen and (max-width: 1023.5px) {
+  .nav {
+    height: calc(100vh - var(--aj-navbar-height) - 2.5rem);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .nav {
+    top: var(--aj-navbar-height);
+    height: calc(100vh - var(--aj-navbar-height));
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar                                                            */
+/* ------------------------------------------------------------------ */
+
+.nav,
+.nav-panel-explore {
+  background: var(--aj-nav-background);
+}
+
+@media screen and (min-width: 769px) {
+  .nav {
+    box-shadow: none;
+    border-right: 1px solid var(--aj-border);
+  }
+}
+
+.nav-menu {
+  padding: 0 0.75rem 1rem 0.5rem;
+}
+
+/* Component title + version badge */
+
+.nav-menu h3.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 -0.75rem 0.75rem -0.5rem;
+  padding: 1.25rem 1.25rem 1rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--aj-heading);
+  border-bottom: 1px solid var(--aj-border);
+}
+
+.nav-menu h3.title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nav-menu h3.title .version {
+  padding: 0.3em 0.7em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--aj-ink);
+  background: var(--aj-gold);
+  border-radius: 999px;
+}
+
+/* Links */
+
+.nav-menu .nav-list {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.nav-menu .nav-item {
+  position: relative;
+  margin: 1px 0;
+}
+
+.nav-menu .nav-link,
+.nav-menu .nav-text {
+  display: block;
+  padding: 0.4rem 0.6rem 0.4rem 0.75rem;
+  color: var(--aj-nav-link-color);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.12s, color 0.12s;
+}
+
+.nav-menu .nav-item-toggle + .nav-link,
+.nav-menu .nav-item-toggle + .nav-text {
+  padding-left: 1.6rem;
+}
+
+.nav-menu .nav-link:hover,
+.nav-menu .nav-text:hover,
+.nav-menu .nav-item-toggle:hover + .nav-link,
+.nav-menu .nav-item-toggle:hover + .nav-text {
+  color: var(--aj-heading);
+  background: var(--aj-nav-hover-background);
+}
+
+/* Current page: soft gold pill with a gold marker */
+
+.nav-menu .is-current-page > .nav-link,
+.nav-menu .is-current-page > .nav-text,
+.nav-menu .is-current-page > .nav-link:hover,
+.nav-menu .is-current-page > .nav-item-toggle:hover + .nav-link {
+  font-weight: 600;
+  color: var(--aj-heading);
+  background: var(--aj-gold-soft);
+  box-shadow: inset 3px 0 0 var(--aj-gold-strong);
+  border-radius: 0 6px 6px 0;
+}
+
+/* Expand / collapse chevrons */
+
+.nav-menu .nav-item-toggle {
+  top: 0.4rem;
+  left: 0.3rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  z-index: 1;
+  background: transparent url(../img/chevron.svg) no-repeat center / 60%;
+  opacity: 0.55;
+  transform: rotate(-90deg);
+  transition: transform 0.15s ease;
+}
+
+.nav-menu .nav-item.is-active > .nav-item-toggle {
+  transform: rotate(0deg);
+}
+
+/* Nested levels: indent with a thin guide line */
+
+.nav-menu .nav-item:not([data-depth="0"]) > .nav-list {
+  margin: 2px 0 4px 1rem;
+  padding: 0 0 0 0.4rem;
+  border-left: 1px solid var(--aj-border);
+}
+
+/* Collapse bar at the bottom of the sidebar (desktop only) */
+
+.nav-collapse {
+  display: none;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  height: 2.5rem;
+  padding: 0 0.5rem;
+  background: var(--aj-nav-background);
+  border-top: 1px solid var(--aj-border);
+}
+
+.nav-collapse-toggle,
+.nav-rail-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--aj-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.nav-collapse-toggle:hover,
+.nav-rail-toggle:hover,
+.nav-container.is-flyout .nav-rail-toggle {
+  color: var(--aj-heading);
+  background: var(--aj-nav-hover-background);
+}
+
+.nav-collapse-toggle:focus-visible,
+.nav-rail-toggle:focus-visible {
+  outline: none;
+  box-shadow: var(--aj-focus-ring);
+}
+
+.nav-collapse-toggle svg,
+.nav-rail-toggle svg {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 0.2s ease;
+}
+
+.nav-rail-toggle {
+  display: none;
+}
+
+@media screen and (max-width: 1023.5px) {
+  .nav-panel-menu {
+    height: 100%;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .nav-collapse {
+    display: flex;
+  }
+
+  html.nav-animate .nav-container {
+    transition: width 0.2s ease;
+  }
+
+  /* collapsed: a narrow rail with a menu button on top and the expand button at the bottom */
+  html.nav-collapsed .nav-container.is-collapsible {
+    width: 3.25rem;
+  }
+
+  html.nav-collapsed .is-collapsible .nav {
+    z-index: 3;
+  }
+
+  html.nav-collapsed .is-collapsible .nav-rail-toggle {
+    display: flex;
+    margin: 0.75rem auto 0;
+  }
+
+  html.nav-collapsed .is-collapsible .nav-collapse {
+    justify-content: center;
+    margin-top: auto;
+    padding: 0;
+  }
+
+  html.nav-collapsed .is-collapsible .nav-collapse-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  /* the menu is shown as a flyout next to the rail */
+  html.nav-collapsed .is-collapsible .nav-panel-menu {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 100%;
+    width: 15rem;
+    height: auto;
+    background: var(--aj-nav-background);
+    border-right: 1px solid var(--aj-border);
+    box-shadow: var(--aj-menu-shadow);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-0.5rem);
+    transition: opacity 0.15s ease, transform 0.15s ease, visibility 0s linear 0.15s;
+  }
+
+  html.nav-collapsed .nav-container.is-collapsible.is-flyout .nav-panel-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.nav-animate .nav-container,
+  html.nav-collapsed .is-collapsible .nav-panel-menu,
+  .nav-collapse-toggle svg {
+    transition: none;
+  }
+}
+
+/* Module / version explorer, kept for pages without navigation (e.g. 404) */
+
+.nav-panel-explore .context {
+  color: var(--aj-muted);
+  box-shadow: 0 -1px 0 var(--aj-border);
+}
+
+.nav-panel-explore .components {
+  background: var(--aj-surface-alt);
+  box-shadow: inset 0 1px 5px var(--aj-border);
+}
+
+.nav-panel-explore .component .title a {
+  color: var(--aj-heading);
+}
+
+.nav-panel-explore .component .version a {
+  color: var(--aj-text);
+  background: var(--aj-border);
+  border-radius: 999px;
+  opacity: 1;
+}
+
+.nav-panel-explore .component .is-current a {
+  color: var(--aj-ink);
+  background: var(--aj-gold);
+}
+
+/* ------------------------------------------------------------------ */
+/* Toolbar: breadcrumbs, versions, edit link                          */
+/* ------------------------------------------------------------------ */
+
+.toolbar {
+  color: var(--aj-muted);
+  background: var(--aj-toolbar-background);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  backdrop-filter: saturate(180%) blur(12px);
+  box-shadow: 0 1px 0 var(--aj-border);
+}
+
+.breadcrumbs {
+  font-size: 0.8rem;
+}
+
+.breadcrumbs a {
+  color: var(--aj-muted);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover,
+.toolbar .edit-this-page a:hover {
+  color: var(--aj-heading);
+}
+
+.breadcrumbs li::after {
+  content: "";
+  display: inline-block;
+  width: 0.4em;
+  height: 0.4em;
+  padding: 0;
+  margin: 0 0.75rem 0.1em 0.55rem;
+  border-top: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  opacity: 0.6;
+  transform: rotate(45deg);
+}
+
+.breadcrumbs li:last-of-type {
+  font-weight: 600;
+  color: var(--aj-heading);
+}
+
+.toolbar .edit-this-page a {
+  color: var(--aj-muted);
+}
+
+.page-versions .version-menu-toggle {
+  font-weight: 600;
+  color: var(--aj-text);
+}
+
+.page-versions .version-menu {
+  padding: 2.25rem 0.5rem 0.5rem;
+  background: var(--aj-surface);
+  border: 1px solid var(--aj-border);
+  border-radius: var(--aj-radius-sm);
+  box-shadow: var(--aj-menu-shadow);
+}
+
+.page-versions .version {
+  padding: 0.35rem 0.75rem;
+  color: var(--aj-text);
+  border-radius: 6px;
+}
+
+.page-versions .version:hover {
+  text-decoration: none;
+  background: var(--aj-gold-soft);
+}
+
+/* ------------------------------------------------------------------ */
+/* Article                                                            */
+/* ------------------------------------------------------------------ */
+
+.doc {
+  color: var(--aj-doc-text);
+}
+
+/* Use the full width available between the sidebar and the table of contents */
+body:not(.home-page) main > .content {
+  flex: auto;
+  min-width: 0;
+}
+
+body:not(.home-page) main > .content > .doc {
+  flex: auto;
+  min-width: 0;
+  max-width: none;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.doc h1,
+.doc h2,
+.doc h3,
+.doc h4,
+.doc h5,
+.doc h6 {
+  color: var(--aj-heading);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* Page title with a short gold underline instead of a full-width rule */
+
+.doc > h1.page:first-child {
+  position: relative;
+  margin: 2rem 0;
+  padding-bottom: 1.1rem;
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  border-bottom: 1px solid var(--aj-border);
+}
+
+.doc > h1.page:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 3.5rem;
+  height: 3px;
+  background: var(--aj-gold-strong);
+  border-radius: 3px;
+}
+
+.doc h2:not(.discrete) {
+  margin-top: 2.5rem;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 0 0 0.35rem;
+  border-bottom-color: var(--aj-border);
+}
+
+.doc a {
+  color: var(--aj-link);
+}
+
+.doc a:hover {
+  color: var(--aj-link-hover);
+}
+
+.doc .colist > table code,
+.doc p code,
+.doc thead code,
+.doc .admonitionblock code,
+.doc li code {
+  color: var(--aj-code-inline-color);
+  background: var(--aj-code-inline-background);
+  border-radius: 0.3em;
+}
+
+.doc a code,
+.doc p a code {
+  color: inherit;
+}
+
+.doc mark {
+  color: inherit;
+  background: var(--aj-gold-soft);
+}
+
+.doc kbd {
+  color: var(--aj-text);
+  background: var(--aj-surface-alt);
+  border-color: var(--aj-border-strong);
+  box-shadow: 0 1px 0 var(--aj-border-strong);
+}
+
+.doc hr {
+  border-color: var(--aj-border);
+}
+
+/* Code blocks: railscasts colors on the brand code background */
+
+.doc pre.highlight > code.hljs,
+.doc pre.highlight > code {
+  background: var(--aj-code-background);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--aj-radius-sm);
+  box-shadow: none;
+}
+
+.doc .listingblock pre:not(.highlight),
+.doc .literalblock pre {
+  color: var(--aj-text);
+  background: var(--aj-surface-alt);
+  border: 1px solid var(--aj-border);
+  border-radius: var(--aj-radius-sm);
+  box-shadow: none;
+}
+
+.hljs-class .hljs-title {
+  color: #ffc66d;
+}
+
+.hljs-tag .hljs-attr {
+  color: #6d9cbe;
+}
+
+.hljs-literal,
+.hljs-doctag {
+  color: inherit;
+}
+
+.doc .source-toolbox {
+  color: #8b929b;
+}
+
+/* Admonitions */
+
+.doc .admonitionblock td.content {
+  background: var(--aj-surface-alt);
+  border: 1px solid var(--aj-border);
+  border-radius: var(--aj-radius-sm);
+}
+
+.doc .admonitionblock td.icon i.icon-important {
+  color: var(--aj-ink);
+  background-color: var(--aj-gold);
+}
+
+/* Other blocks */
+
+.doc .exampleblock > .content,
+.doc details.result > .content {
+  background: var(--aj-surface);
+  border: 1px solid var(--aj-border);
+  border-radius: var(--aj-radius-sm);
+}
+
+.doc .sidebarblock {
+  background: var(--aj-surface-alt);
+  border: 1px solid var(--aj-border);
+  border-radius: var(--aj-radius);
+}
+
+.doc .quoteblock,
+.doc .verseblock {
+  color: var(--aj-muted);
+  background: var(--aj-surface-alt);
+  border-left-color: var(--aj-gold-strong);
+}
+
+.doc .admonitionblock .title,
+.doc .exampleblock .title,
+.doc .imageblock .title,
+.doc .listingblock .title,
+.doc .literalblock .title,
+.doc .openblock .title,
+.doc .videoblock .title,
+.doc table.tableblock caption,
+.doc details.result > summary {
+  color: var(--aj-muted);
+}
+
+/* Tables */
+
+.doc table.tableblock,
+.doc table.tableblock > * > tr > * {
+  border-color: var(--aj-border);
+}
+
+.doc table.stripes-all > tbody > tr,
+.doc table.stripes-odd > tbody > tr:nth-of-type(odd),
+.doc table.stripes-even > tbody > tr:nth-of-type(even),
+.doc table.stripes-hover > tbody > tr:hover {
+  background: var(--aj-surface-alt);
+}
+
+.doc table.tableblock > tfoot {
+  background: var(--aj-surface-alt);
+}
+
+/* Version banner */
+
+.version-banner {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem 0.85rem;
+  color: var(--aj-gold-text);
+  font-size: 0.88889rem;
+  background: var(--aj-gold-soft);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: var(--aj-radius-sm);
+}
+
+.version-banner a {
+  color: inherit;
+  font-weight: 600;
+}
+
+/* Pagination cards */
+
+nav.pagination {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 3.5rem 0 1rem;
+  padding: 0;
+  line-height: 1.3;
+  border-top: 0;
+}
+
+nav.pagination .pagination-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.25rem;
+  color: var(--aj-doc-text);
+  text-decoration: none;
+  border: 1px solid var(--aj-border);
+  border-radius: var(--aj-radius);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+
+nav.pagination .pagination-link:hover,
+nav.pagination .pagination-link:focus-visible {
+  color: var(--aj-doc-text);
+  border-color: var(--aj-gold-strong);
+  box-shadow: var(--aj-shadow-hover);
+  transform: translateY(-1px);
+  outline: none;
+}
+
+nav.pagination .pagination-link::before,
+nav.pagination .pagination-link::after {
+  content: none;
+}
+
+nav.pagination .prev,
+nav.pagination .next {
+  margin: 0;
+  padding: 1rem 1.25rem;
+}
+
+nav.pagination .next {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+/* the default UI styles every span of the pagination as a flex column */
+nav.pagination .pagination-link span {
+  display: block;
+  flex: none;
+}
+
+nav.pagination .pagination-link span::before {
+  content: none;
+}
+
+nav.pagination .pagination-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--aj-muted);
+}
+
+nav.pagination .prev .pagination-label::before {
+  content: "\2190\00a0";
+}
+
+nav.pagination .next .pagination-label::after {
+  content: "\00a0\2192";
+}
+
+nav.pagination .pagination-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--aj-link);
+}
+
+@media screen and (max-width: 768px) {
+  nav.pagination {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  nav.pagination .next {
+    grid-column: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Right-hand table of contents                                       */
+/* ------------------------------------------------------------------ */
+
+.toc-menu {
+  color: var(--aj-nav-link-color);
+}
+
+.toc .toc-menu h3 {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--aj-muted);
+}
+
+.toc .toc-menu a {
+  border-left: 2px solid var(--aj-border);
+}
+
+.toc .toc-menu a:hover {
+  color: var(--aj-heading);
+}
+
+.toc .toc-menu a.is-active {
+  font-weight: 600;
+  color: var(--aj-heading);
+  border-left-color: var(--aj-gold-strong);
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark theme: icons of the default UI are dark-on-light images       */
+/* ------------------------------------------------------------------ */
+
+html.dark-theme .home-link,
+html.dark-theme .nav-toggle,
+html.dark-theme .nav-menu .nav-item-toggle,
+html.dark-theme .nav-menu-toggle {
+  filter: invert(1);
+}
+
+html.dark-theme .page-versions .version-menu-toggle,
+html.dark-theme .nav-panel-explore .context .version::after {
+  filter: none;
+}
+
+html.dark-theme .page-versions .version-menu-toggle {
+  background-image: none;
+}
+
+html.dark-theme .page-versions .version-menu-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  width: 0.4em;
+  height: 0.4em;
+  margin-top: -0.3em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+}
+
+html.dark-theme .nav-panel-explore .context .version::after {
+  filter: invert(1);
+}
+
+html.dark-theme .nav-panel-menu:not(.is-active)::after {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+html.dark-theme .doc .admonitionblock td.icon i {
+  filter: saturate(0.85);
+}
+
+@media (pointer: fine) {
+  @supports (scrollbar-width: thin) {
+    html.dark-theme {
+      scrollbar-color: #3d434a #1b1f23;
+    }
+
+    html.dark-theme body * {
+      scrollbar-color: #3d434a transparent;
+    }
+  }
+}
